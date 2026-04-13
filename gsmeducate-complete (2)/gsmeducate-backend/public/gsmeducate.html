@@ -1,0 +1,3802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSMEDUCATE — All About Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ==============================
+   CSS VARIABLES & RESET
+============================== */
+:root {
+  --bg-primary: #050b14;
+  --bg-secondary: #0a1628;
+  --bg-card: #0d1e35;
+  --bg-glass: rgba(13,30,53,0.85);
+  --accent-green: #00e676;
+  --accent-gold: #ffd600;
+  --accent-red: #e53935;
+  --accent-blue: #1565c0;
+  --text-primary: #e8f4fd;
+  --text-secondary: #7fa8c9;
+  --text-muted: #4a6b8a;
+  --border: rgba(0,230,118,0.15);
+  --border-hover: rgba(0,230,118,0.5);
+  --glow-green: 0 0 20px rgba(0,230,118,0.4);
+  --glow-gold: 0 0 20px rgba(255,214,0,0.4);
+  --gradient-hero: linear-gradient(135deg,#050b14 0%,#0a1628 40%,#0d2545 100%);
+  --gradient-card: linear-gradient(145deg,#0d1e35,#071525);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg-primary);color:var(--text-primary);overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+input,select,textarea{font-family:inherit}
+
+/* ==============================
+   SCROLLBAR
+============================== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#050b14}
+::-webkit-scrollbar-thumb{background:var(--accent-green);border-radius:3px}
+
+/* ==============================
+   ANIMATED BACKGROUND
+============================== */
+.bg-grid{
+  position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+}
+.bg-orb{
+  position:fixed;border-radius:50%;filter:blur(80px);z-index:0;pointer-events:none;
+  animation:orbFloat 8s ease-in-out infinite;
+}
+.bg-orb-1{width:400px;height:400px;background:rgba(0,86,179,0.15);top:-100px;right:-100px;animation-delay:0s}
+.bg-orb-2{width:300px;height:300px;background:rgba(0,230,118,0.08);bottom:100px;left:-80px;animation-delay:3s}
+.bg-orb-3{width:250px;height:250px;background:rgba(255,214,0,0.06);top:50%;left:50%;animation-delay:5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+/* ==============================
+   UTILITY CLASSES
+============================== */
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+.section-title{
+  font-family:'Orbitron',monospace;font-size:clamp(1.4rem,3vw,2.2rem);
+  font-weight:700;color:var(--text-primary);
+  text-transform:uppercase;letter-spacing:3px;
+  display:flex;align-items:center;gap:16px;margin-bottom:40px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--accent-green),transparent)}
+.badge{
+  display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.75rem;
+  font-weight:700;text-transform:uppercase;letter-spacing:1px;
+}
+.badge-green{background:rgba(0,230,118,0.15);color:var(--accent-green);border:1px solid rgba(0,230,118,0.3)}
+.badge-gold{background:rgba(255,214,0,0.15);color:var(--accent-gold);border:1px solid rgba(255,214,0,0.3)}
+.badge-red{background:rgba(229,57,53,0.15);color:#ef5350;border:1px solid rgba(229,57,53,0.3)}
+
+/* ==============================
+   BUTTONS
+============================== */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 28px;border-radius:8px;font-weight:700;
+  font-size:0.9rem;text-transform:uppercase;letter-spacing:1.5px;
+  transition:var(--transition);position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.1),transparent);
+  transform:translateX(-100%);transition:transform 0.5s;
+}
+.btn:hover::before{transform:translateX(100%)}
+.btn-primary{
+  background:linear-gradient(135deg,#00c853,#00e676);
+  color:#050b14;box-shadow:var(--glow-green);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(0,230,118,0.6)}
+.btn-gold{
+  background:linear-gradient(135deg,#f9a825,#ffd600);
+  color:#050b14;box-shadow:var(--glow-gold);
+}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,214,0,0.6)}
+.btn-outline{
+  background:transparent;color:var(--accent-green);
+  border:1px solid var(--accent-green);
+}
+.btn-outline:hover{background:var(--accent-green);color:#050b14;box-shadow:var(--glow-green)}
+.btn-danger{background:linear-gradient(135deg,#b71c1c,#e53935);color:#fff}
+.btn-sm{padding:8px 18px;font-size:0.8rem}
+.btn-lg{padding:16px 40px;font-size:1rem}
+
+/* ==============================
+   CARDS
+============================== */
+.card{
+  background:var(--gradient-card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:24px;transition:var(--transition);
+  backdrop-filter:blur(10px);
+}
+.card:hover{
+  border-color:var(--border-hover);
+  box-shadow:var(--glow-green),0 20px 40px rgba(0,0,0,0.3);
+  transform:translateY(-4px);
+}
+
+/* ==============================
+   HEADER / NAV
+============================== */
+#header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(5,11,20,0.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:var(--transition);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+}
+.logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo-img{
+  width:44px;height:44px;border-radius:10px;
+  border:2px solid var(--accent-green);
+  object-fit:cover;
+  box-shadow:var(--glow-green);
+  background:#1a2a1a;
+}
+.logo-text{
+  font-family:'Orbitron',monospace;font-size:1.1rem;
+  font-weight:900;color:var(--text-primary);
+  text-transform:uppercase;letter-spacing:2px;
+  line-height:1.1;
+}
+.logo-text span{color:var(--accent-green)}
+.logo-sub{font-size:0.6rem;color:var(--text-secondary);letter-spacing:3px;font-style:italic}
+.nav-links{display:flex;align-items:center;gap:4px}
+.nav-link{
+  padding:8px 14px;border-radius:8px;font-size:0.85rem;
+  font-weight:600;text-transform:uppercase;letter-spacing:1px;
+  color:var(--text-secondary);transition:var(--transition);
+  position:relative;
+}
+.nav-link:hover,.nav-link.active{color:var(--accent-green)}
+.nav-link.active::after{
+  content:'';position:absolute;bottom:2px;left:14px;right:14px;
+  height:2px;background:var(--accent-green);border-radius:1px;
+}
+.nav-dropdown{position:relative}
+.nav-dropdown-menu{
+  position:absolute;top:calc(100% + 8px);left:0;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px;min-width:200px;
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:var(--transition);z-index:100;
+}
+.nav-dropdown:hover .nav-dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+.nav-dropdown-item{
+  display:block;padding:10px 16px;border-radius:8px;
+  font-size:0.85rem;font-weight:600;color:var(--text-secondary);
+  transition:var(--transition);
+}
+.nav-dropdown-item:hover{background:rgba(0,230,118,0.1);color:var(--accent-green)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.lang-switcher{
+  display:flex;gap:4px;
+}
+.lang-btn{
+  padding:5px 10px;border-radius:6px;font-size:0.75rem;
+  font-weight:700;background:transparent;
+  color:var(--text-muted);border:1px solid var(--border);
+  transition:var(--transition);
+}
+.lang-btn.active,.lang-btn:hover{
+  background:rgba(0,230,118,0.1);
+  color:var(--accent-green);border-color:var(--accent-green);
+}
+.hamburger{
+  display:none;flex-direction:column;gap:5px;padding:8px;
+  background:transparent;
+}
+.hamburger span{width:22px;height:2px;background:var(--text-primary);border-radius:1px;transition:var(--transition)}
+@media(max-width:1024px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{
+    display:none;position:fixed;top:70px;left:0;right:0;
+    background:rgba(5,11,20,0.97);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);z-index:999;
+    padding:20px 24px;flex-direction:column;gap:4px;
+  }
+  .mobile-nav.open{display:flex}
+  .mobile-nav .nav-link{display:block;padding:12px 16px;border-radius:8px}
+  .mobile-nav .nav-link:hover{background:rgba(0,230,118,0.1)}
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+#page-home{padding-top:70px}
+.hero{
+  min-height:calc(100vh - 70px);display:flex;
+  align-items:center;position:relative;overflow:hidden;
+  padding:60px 0;
+}
+.hero-content{max-width:650px;z-index:2}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 20px;border-radius:30px;
+  background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.25);
+  font-size:0.8rem;font-weight:700;color:var(--accent-green);
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:24px;
+  animation:fadeInDown 0.6s ease both;
+}
+.hero-badge-dot{width:8px;height:8px;background:var(--accent-green);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2.2rem,5vw,4rem);font-weight:900;
+  line-height:1.1;margin-bottom:20px;
+  animation:fadeInUp 0.7s 0.1s ease both;
+}
+.hero-title .line1{display:block;color:var(--text-primary)}
+.hero-title .line2{display:block;color:var(--accent-green);text-shadow:var(--glow-green)}
+.hero-title .line3{display:block;color:var(--accent-gold);text-shadow:var(--glow-gold)}
+.hero-desc{
+  font-size:1.1rem;color:var(--text-secondary);margin-bottom:32px;
+  line-height:1.7;animation:fadeInUp 0.7s 0.2s ease both;
+}
+.hero-actions{
+  display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px;
+  animation:fadeInUp 0.7s 0.3s ease both;
+}
+.hero-stats{
+  display:flex;gap:40px;flex-wrap:wrap;
+  animation:fadeInUp 0.7s 0.4s ease both;
+}
+.stat-item{text-align:center}
+.stat-num{
+  font-family:'Orbitron',monospace;font-size:1.8rem;
+  font-weight:700;color:var(--accent-green);display:block;
+}
+.stat-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+
+.hero-visual{
+  position:absolute;right:-40px;top:50%;transform:translateY(-50%);
+  width:600px;z-index:1;opacity:0.6;
+  animation:fadeInRight 1s 0.2s ease both;
+}
+.hero-phones{position:relative;width:100%;height:500px}
+.phone-card{
+  position:absolute;background:var(--gradient-card);
+  border:1px solid var(--border);border-radius:20px;
+  padding:20px;animation:float 4s ease-in-out infinite;
+}
+.phone-card-main{
+  width:280px;height:380px;top:50%;left:50%;
+  transform:translate(-50%,-50%);animation-duration:4s;
+  background:linear-gradient(145deg,#0d2545,#071525);
+  border-color:rgba(0,230,118,0.3);
+  box-shadow:0 0 40px rgba(0,230,118,0.1);
+}
+.phone-card-sm1{width:160px;height:200px;top:20%;left:5%;animation-duration:5s;animation-delay:1s}
+.phone-card-sm2{width:140px;height:180px;bottom:15%;right:5%;animation-duration:6s;animation-delay:2s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(60px) translateY(-50%)}to{opacity:0.6;transform:translateX(0) translateY(-50%)}}
+
+/* ==============================
+   PRODUCT SLIDER (AIRPLANE MODE)
+============================== */
+.slider-section{padding:60px 0;overflow:hidden}
+.slider-track-wrapper{
+  overflow:hidden;position:relative;margin:0 -24px;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.slider-track{
+  display:flex;gap:20px;width:max-content;
+  animation:slideInfinite 30s linear infinite;
+}
+.slider-track:hover{animation-play-state:paused}
+@keyframes slideInfinite{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.slide-card{
+  flex-shrink:0;width:240px;height:300px;
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;
+  transition:var(--transition);position:relative;
+  cursor:pointer;
+}
+.slide-card:hover{
+  border-color:var(--border-hover);
+  box-shadow:var(--glow-green);
+  transform:scale(1.03) translateY(-5px);
+}
+.slide-img{width:100%;height:180px;object-fit:contain;padding:16px;background:rgba(255,255,255,0.02)}
+.slide-info{padding:12px 16px}
+.slide-name{font-weight:700;font-size:0.9rem;color:var(--text-primary);margin-bottom:4px}
+.slide-price{font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--accent-green)}
+.slide-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,230,118,0.2);border:1px solid rgba(0,230,118,0.4);
+  color:var(--accent-green);font-size:0.65rem;font-weight:700;
+  padding:3px 8px;border-radius:10px;text-transform:uppercase;
+}
+
+/* ==============================
+   SERVICES GRID
+============================== */
+.services-section{padding:80px 0}
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;
+}
+.service-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px 28px;
+  transition:var(--transition);cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,230,118,0.05),transparent);
+  opacity:0;transition:var(--transition);
+}
+.service-card:hover::before{opacity:1}
+.service-card:hover{
+  border-color:var(--border-hover);transform:translateY(-6px);
+  box-shadow:var(--glow-green),0 20px 40px rgba(0,0,0,0.4);
+}
+.service-icon{
+  width:60px;height:60px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:20px;
+  background:linear-gradient(135deg,rgba(0,230,118,0.1),rgba(0,86,179,0.1));
+  border:1px solid rgba(0,230,118,0.2);
+}
+.service-title{
+  font-family:'Orbitron',monospace;font-size:1rem;
+  font-weight:700;color:var(--text-primary);
+  margin-bottom:10px;letter-spacing:1px;
+}
+.service-desc{font-size:0.9rem;color:var(--text-secondary);line-height:1.6}
+.service-arrow{
+  margin-top:20px;color:var(--accent-green);font-size:1.2rem;
+  transition:var(--transition);
+}
+.service-card:hover .service-arrow{transform:translateX(6px)}
+
+/* ==============================
+   ADVERTISING BANNER
+============================== */
+.ad-section{padding:40px 0}
+.ad-banner{
+  position:relative;overflow:hidden;border-radius:var(--radius-lg);
+  border:1px solid var(--border);height:280px;
+  background:linear-gradient(135deg,#071525,#0d2545);
+}
+.ad-slide{
+  position:absolute;inset:0;display:flex;align-items:center;
+  padding:40px;opacity:0;transition:opacity 0.8s ease;
+  animation:adEntrance 0.8s ease forwards;
+}
+.ad-slide.active-ad{opacity:1}
+.ad-slide-img{
+  width:200px;height:200px;object-fit:contain;
+  filter:drop-shadow(0 0 20px rgba(0,230,118,0.3));
+  animation:adFloat 3s ease-in-out infinite;
+}
+@keyframes adFloat{0%,100%{transform:translateY(0) rotateY(0deg)}50%{transform:translateY(-10px) rotateY(5deg)}}
+.ad-content{flex:1;padding-left:40px}
+.ad-badge{
+  font-size:0.75rem;font-weight:700;color:var(--accent-gold);
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;
+  display:block;
+}
+.ad-title{
+  font-family:'Orbitron',monospace;font-size:1.8rem;
+  font-weight:900;color:var(--text-primary);margin-bottom:12px;
+}
+.ad-sub{font-size:1rem;color:var(--text-secondary);margin-bottom:24px}
+.ad-dots{
+  position:absolute;bottom:20px;right:20px;
+  display:flex;gap:8px;
+}
+.ad-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--text-muted);border:none;transition:var(--transition);cursor:pointer;
+}
+.ad-dot.active{background:var(--accent-green);width:24px;border-radius:4px}
+.ad-nav-btn{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.3);
+  color:var(--accent-green);width:40px;height:40px;border-radius:50%;
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+}
+.ad-nav-btn:hover{background:var(--accent-green);color:#050b14}
+.ad-prev{left:16px}
+.ad-next{right:16px}
+
+/* ==============================
+   TESTIMONIALS / SOCIAL
+============================== */
+.social-links-bar{
+  display:flex;align-items:center;justify-content:center;
+  gap:20px;flex-wrap:wrap;padding:40px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin:60px 0;
+}
+.social-link{
+  display:flex;align-items:center;gap:8px;padding:10px 20px;
+  border-radius:30px;background:var(--gradient-card);
+  border:1px solid var(--border);font-weight:600;
+  font-size:0.85rem;color:var(--text-secondary);
+  transition:var(--transition);
+}
+.social-link:hover{border-color:var(--border-hover);color:var(--accent-green);box-shadow:var(--glow-green)}
+.social-icon{font-size:1.2rem}
+
+/* ==============================
+   SHOP PAGE
+============================== */
+.shop-layout{display:grid;grid-template-columns:260px 1fr;gap:32px;padding:40px 0}
+.shop-sidebar{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;height:fit-content;
+  position:sticky;top:90px;
+}
+.filter-group{margin-bottom:24px}
+.filter-label{
+  font-family:'Orbitron',monospace;font-size:0.75rem;
+  font-weight:700;color:var(--text-secondary);
+  text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;display:block;
+}
+.filter-options{display:flex;flex-direction:column;gap:8px}
+.filter-option{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  padding:8px;border-radius:8px;transition:var(--transition);
+}
+.filter-option:hover{background:rgba(0,230,118,0.05)}
+.filter-option input[type="checkbox"]{
+  accent-color:var(--accent-green);width:16px;height:16px;
+}
+.filter-option label{font-size:0.9rem;color:var(--text-secondary);cursor:pointer;flex:1}
+.filter-option .count{font-size:0.75rem;color:var(--text-muted)}
+.shop-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.product-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);
+  position:relative;
+}
+.product-card:hover{
+  border-color:var(--border-hover);
+  box-shadow:var(--glow-green),0 16px 32px rgba(0,0,0,0.3);
+  transform:translateY(-6px);
+}
+.product-img-wrap{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(255,255,255,0.02);
+  position:relative;overflow:hidden;
+}
+.product-img-wrap img{
+  max-height:140px;width:auto;object-fit:contain;
+  transition:transform 0.4s ease;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+}
+.product-card:hover .product-img-wrap img{transform:scale(1.08)}
+.product-body{padding:16px}
+.product-name{
+  font-weight:700;font-size:0.95rem;color:var(--text-primary);
+  margin-bottom:6px;line-height:1.3;
+}
+.product-desc{font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;line-height:1.5}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price{
+  font-family:'Orbitron',monospace;font-size:1rem;
+  font-weight:700;color:var(--accent-green);
+}
+.product-price .currency{font-size:0.7rem;vertical-align:super}
+.product-tag{
+  position:absolute;top:12px;left:12px;
+  background:linear-gradient(135deg,#00c853,#00e676);
+  color:#050b14;font-size:0.65rem;font-weight:700;
+  padding:3px 10px;border-radius:10px;text-transform:uppercase;
+}
+.shop-top{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px;
+}
+.shop-search{
+  flex:1;max-width:300px;position:relative;
+}
+.shop-search input{
+  width:100%;padding:10px 16px 10px 42px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:30px;color:var(--text-primary);font-size:0.9rem;
+  transition:var(--transition);
+}
+.shop-search input:focus{border-color:var(--accent-green);outline:none;box-shadow:var(--glow-green)}
+.shop-search-icon{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--text-muted);font-size:1rem;
+}
+.admin-add-btn{
+  display:flex;align-items:center;gap:6px;padding:10px 18px;
+  background:rgba(0,230,118,0.1);border:1px dashed rgba(0,230,118,0.4);
+  border-radius:8px;color:var(--accent-green);font-weight:700;
+  font-size:0.85rem;transition:var(--transition);
+}
+.admin-add-btn:hover{background:rgba(0,230,118,0.2);border-color:var(--accent-green)}
+
+/* ==============================
+   FORUM PAGE
+============================== */
+.forum-layout{display:grid;grid-template-columns:1fr 280px;gap:32px;padding:40px 0}
+.forum-topics{display:flex;flex-direction:column;gap:16px}
+.forum-topic{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px 24px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;
+  align-items:center;transition:var(--transition);cursor:pointer;
+}
+.forum-topic:hover{border-color:var(--border-hover);box-shadow:var(--glow-green)}
+.topic-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(0,230,118,0.1),rgba(0,86,179,0.1));
+  border:1px solid rgba(0,230,118,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+}
+.topic-title{font-weight:700;font-size:1rem;color:var(--text-primary);margin-bottom:4px}
+.topic-meta{font-size:0.8rem;color:var(--text-muted)}
+.topic-stats{text-align:right;font-size:0.8rem;color:var(--text-muted)}
+.topic-stats strong{display:block;font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent-green)}
+.pending-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:10px;font-size:0.7rem;font-weight:700;
+  background:rgba(255,214,0,0.15);color:var(--accent-gold);border:1px solid rgba(255,214,0,0.3);
+}
+.forum-sidebar .card{margin-bottom:20px}
+.forum-sidebar .card h4{
+  font-family:'Orbitron',monospace;font-size:0.85rem;
+  font-weight:700;color:var(--text-primary);margin-bottom:16px;
+  letter-spacing:1px;
+}
+
+/* ==============================
+   TUTORIALS PAGE
+============================== */
+.tutorials-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;
+  padding:40px 0;
+}
+.tutorial-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);cursor:pointer;
+}
+.tutorial-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--glow-green)}
+.tutorial-thumb{
+  height:160px;background:linear-gradient(135deg,#071525,#0d2545);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.play-btn{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(0,230,118,0.2);border:2px solid var(--accent-green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;transition:var(--transition);
+}
+.tutorial-card:hover .play-btn{background:var(--accent-green);color:#050b14;transform:scale(1.1)}
+.tutorial-level{
+  position:absolute;top:12px;right:12px;
+  padding:4px 12px;border-radius:10px;font-size:0.7rem;font-weight:700;
+  text-transform:uppercase;
+}
+.level-beginner{background:rgba(0,230,118,0.2);color:var(--accent-green)}
+.level-intermediate{background:rgba(255,214,0,0.2);color:var(--accent-gold)}
+.level-advanced{background:rgba(229,57,53,0.2);color:#ef5350}
+.level-expert{background:rgba(156,39,176,0.2);color:#ce93d8}
+.tutorial-info{padding:16px}
+.tutorial-title{font-weight:700;color:var(--text-primary);margin-bottom:6px}
+.tutorial-meta{font-size:0.8rem;color:var(--text-muted);display:flex;gap:12px}
+
+/* ==============================
+   CONTACT PAGE
+============================== */
+.contact-layout{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;padding:60px 0}
+.contact-info h2{
+  font-family:'Orbitron',monospace;font-size:1.5rem;
+  color:var(--text-primary);margin-bottom:24px;
+}
+.contact-item{
+  display:flex;align-items:flex-start;gap:16px;
+  margin-bottom:24px;padding:16px;border-radius:var(--radius);
+  background:var(--gradient-card);border:1px solid var(--border);
+  transition:var(--transition);
+}
+.contact-item:hover{border-color:var(--border-hover)}
+.contact-icon{
+  width:44px;height:44px;border-radius:10px;flex-shrink:0;
+  background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.contact-detail strong{display:block;font-weight:700;color:var(--text-primary);margin-bottom:2px}
+.contact-detail span{font-size:0.9rem;color:var(--text-secondary)}
+.contact-form-wrap{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:36px;
+}
+.form-group{margin-bottom:20px}
+.form-label{
+  display:block;font-weight:600;font-size:0.85rem;
+  color:var(--text-secondary);margin-bottom:8px;
+  text-transform:uppercase;letter-spacing:1px;
+}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:12px 16px;background:#071525;
+  border:1px solid var(--border);border-radius:8px;
+  color:var(--text-primary);font-size:0.95rem;
+  transition:var(--transition);
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{
+  border-color:var(--accent-green);outline:none;
+  box-shadow:0 0 0 3px rgba(0,230,118,0.1);
+}
+.form-textarea{height:120px;resize:vertical}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M6 8L0 0h12z' fill='%2300e676'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* ==============================
+   AUTH MODALS
+============================== */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(5,11,20,0.9);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.open{display:flex}
+.modal{
+  background:linear-gradient(145deg,#0d1e35,#071525);
+  border:1px solid var(--border);border-radius:var(--radius-lg);
+  width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+  animation:modalIn 0.3s ease;
+}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{
+  padding:28px 28px 0;display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:28px;
+}
+.modal-title{
+  font-family:'Orbitron',monospace;font-size:1.2rem;
+  font-weight:700;color:var(--text-primary);letter-spacing:2px;
+}
+.modal-close{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);color:var(--text-secondary);
+  font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+}
+.modal-close:hover{background:rgba(229,57,53,0.1);border-color:#e53935;color:#e53935}
+.modal-body{padding:0 28px 28px}
+.modal-tabs{
+  display:flex;gap:0;margin-bottom:28px;
+  border-bottom:1px solid var(--border);
+}
+.modal-tab{
+  flex:1;padding:12px;font-weight:700;font-size:0.9rem;
+  text-transform:uppercase;letter-spacing:1px;
+  background:transparent;color:var(--text-muted);
+  border-bottom:2px solid transparent;transition:var(--transition);
+}
+.modal-tab.active{color:var(--accent-green);border-bottom-color:var(--accent-green)}
+.auth-form{display:none}
+.auth-form.active{display:block}
+.otp-row{display:flex;gap:10px;justify-content:center;margin:20px 0}
+.otp-input{
+  width:50px;height:60px;text-align:center;
+  font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;
+  background:#071525;border:2px solid var(--border);
+  border-radius:10px;color:var(--text-primary);
+  transition:var(--transition);
+}
+.otp-input:focus{border-color:var(--accent-green);outline:none;box-shadow:var(--glow-green)}
+.otp-timer{text-align:center;font-size:0.85rem;color:var(--text-muted)}
+.otp-timer span{color:var(--accent-red);font-weight:700;font-family:'Orbitron',monospace}
+
+/* ==============================
+   CLIENT DASHBOARD
+============================== */
+.dashboard-layout{display:grid;grid-template-columns:260px 1fr;gap:0;min-height:calc(100vh - 70px)}
+.dashboard-sidebar{
+  background:linear-gradient(180deg,#071525,#050b14);
+  border-right:1px solid var(--border);padding:24px 0;
+  position:sticky;top:70px;height:calc(100vh - 70px);
+  overflow-y:auto;
+}
+.client-profile{padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.client-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent-green),#00897b);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;
+  color:#050b14;margin-bottom:12px;position:relative;
+  box-shadow:var(--glow-green);
+}
+.client-status-dot{
+  position:absolute;bottom:2px;right:2px;width:14px;height:14px;
+  border-radius:50%;background:var(--accent-green);
+  border:2px solid var(--bg-primary);animation:pulse 1.5s infinite;
+}
+.client-name{font-weight:700;color:var(--text-primary);margin-bottom:2px}
+.client-rank{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 10px;border-radius:10px;font-size:0.7rem;font-weight:700;
+  background:rgba(255,214,0,0.15);color:var(--accent-gold);
+  border:1px solid rgba(255,214,0,0.3);margin-bottom:8px;
+}
+.client-email{font-size:0.8rem;color:var(--text-muted)}
+.client-hover-card{
+  position:relative;
+}
+.client-hover-menu{
+  display:none;position:absolute;left:calc(100% + 10px);top:0;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px;min-width:220px;z-index:100;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5);
+}
+.client-hover-card:hover .client-hover-menu{display:block}
+.hover-menu-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:8px;font-size:0.85rem;color:var(--text-secondary);
+  transition:var(--transition);cursor:pointer;
+}
+.hover-menu-item:hover{background:rgba(0,230,118,0.08);color:var(--accent-green)}
+.hover-menu-item .mi-icon{font-size:1rem}
+.hover-menu-divider{height:1px;background:var(--border);margin:6px 0}
+.hover-menu-last-login{padding:10px 12px;font-size:0.75rem;color:var(--text-muted)}
+.sidebar-nav{padding:0 12px}
+.sidebar-nav-item{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  border-radius:10px;font-weight:600;font-size:0.9rem;
+  color:var(--text-secondary);transition:var(--transition);margin-bottom:4px;
+  cursor:pointer;
+}
+.sidebar-nav-item:hover,.sidebar-nav-item.active{
+  background:rgba(0,230,118,0.1);color:var(--accent-green);
+}
+.sidebar-nav-item.active{border-left:3px solid var(--accent-green);padding-left:13px}
+.sidebar-nav-item .nav-icon{font-size:1.2rem}
+.sidebar-balance{
+  margin:16px 20px;padding:16px;
+  background:linear-gradient(135deg,rgba(0,230,118,0.08),rgba(0,86,179,0.08));
+  border:1px solid rgba(0,230,118,0.2);border-radius:var(--radius);
+}
+.balance-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.balance-amount{
+  font-family:'Orbitron',monospace;font-size:1.6rem;
+  font-weight:700;color:var(--accent-green);
+}
+.balance-usdt{font-size:0.8rem;color:var(--text-muted);margin-top:2px}
+.balance-add-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;margin-top:12px;padding:8px;border-radius:8px;
+  background:var(--accent-green);color:#050b14;font-weight:700;
+  font-size:0.8rem;transition:var(--transition);
+}
+.balance-add-btn:hover{background:#00c853;box-shadow:var(--glow-green)}
+.balance-notes{
+  font-size:0.7rem;color:var(--text-muted);margin-top:8px;
+  text-align:center;line-height:1.5;
+}
+.dashboard-main{padding:32px;background:var(--bg-primary)}
+
+/* ==============================
+   DASHBOARD STATS
+============================== */
+.dash-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.dash-stat{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;transition:var(--transition);
+}
+.dash-stat:hover{border-color:var(--border-hover)}
+.dash-stat-label{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.dash-stat-value{
+  font-family:'Orbitron',monospace;font-size:1.6rem;
+  font-weight:700;color:var(--text-primary);
+}
+.dash-stat-value.green{color:var(--accent-green)}
+.dash-stat-value.gold{color:var(--accent-gold)}
+.dash-stat-value.red{color:#ef5350}
+.dash-stat-change{font-size:0.8rem;color:var(--text-muted);margin-top:4px}
+
+/* ==============================
+   ORDER HISTORY TABLE
+============================== */
+.orders-table-wrap{overflow-x:auto}
+.orders-table{width:100%;border-collapse:collapse}
+.orders-table th{
+  padding:12px 16px;text-align:left;font-size:0.75rem;
+  font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--text-muted);border-bottom:1px solid var(--border);
+}
+.orders-table td{
+  padding:14px 16px;border-bottom:1px solid rgba(255,255,255,0.03);
+  font-size:0.9rem;color:var(--text-secondary);
+}
+.orders-table tr:hover td{background:rgba(0,230,118,0.03);color:var(--text-primary)}
+.order-status{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 10px;border-radius:10px;font-size:0.75rem;font-weight:700;
+}
+.status-success{background:rgba(0,230,118,0.1);color:var(--accent-green)}
+.status-pending{background:rgba(255,214,0,0.1);color:var(--accent-gold)}
+.status-failed{background:rgba(229,57,53,0.1);color:#ef5350}
+
+/* ==============================
+   PAYMENT MODAL
+============================== */
+.payment-modal{max-width:580px}
+.payment-steps{display:flex;gap:0;margin-bottom:32px;position:relative}
+.payment-steps::before{
+  content:'';position:absolute;top:20px;left:20px;right:20px;
+  height:2px;background:var(--border);z-index:0;
+}
+.payment-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:8px;position:relative;z-index:1;
+}
+.step-circle{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--bg-card);border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.9rem;transition:var(--transition);
+}
+.step-circle.done{background:var(--accent-green);border-color:var(--accent-green);color:#050b14}
+.step-circle.active{background:rgba(0,230,118,0.1);border-color:var(--accent-green);color:var(--accent-green)}
+.step-label{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;text-align:center}
+.payment-step.active .step-label{color:var(--accent-green)}
+
+.pay-method-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.pay-method{
+  padding:16px;border-radius:var(--radius);background:var(--bg-card);
+  border:2px solid var(--border);cursor:pointer;transition:var(--transition);
+  text-align:center;
+}
+.pay-method:hover,.pay-method.selected{border-color:var(--accent-green);background:rgba(0,230,118,0.05)}
+.pay-method-icon{font-size:2rem;margin-bottom:8px;display:block}
+.pay-method-name{font-weight:700;font-size:0.9rem;color:var(--text-primary)}
+.pay-method-sub{font-size:0.75rem;color:var(--text-muted)}
+
+.qr-wrap{
+  display:flex;flex-direction:column;align-items:center;padding:24px;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  margin-bottom:20px;
+}
+.qr-code{
+  width:200px;height:200px;background:#fff;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;position:relative;overflow:hidden;
+}
+.qr-code-pattern{
+  width:180px;height:180px;background:
+    repeating-conic-gradient(#000 0% 25%,#fff 0% 50%) 0 0 / 6px 6px;
+  border-radius:4px;position:relative;
+}
+.qr-code-pattern::after{
+  content:'QR';position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:1.5rem;
+  font-weight:900;color:#1565c0;background:rgba(255,255,255,0.9);
+  border-radius:4px;
+}
+.qr-labels{text-align:center}
+.qr-label-main{font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.qr-label-sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:12px}
+.copy-address{
+  display:flex;align-items:center;gap:8px;padding:10px 16px;
+  background:#071525;border:1px solid var(--border);border-radius:8px;
+  font-size:0.8rem;color:var(--text-secondary);cursor:pointer;
+  transition:var(--transition);width:100%;justify-content:space-between;
+}
+.copy-address:hover{border-color:var(--accent-green);color:var(--accent-green)}
+.copy-addr-text{font-family:monospace;font-size:0.75rem;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-btn-icon{font-size:1rem;flex-shrink:0}
+.waiting-indicator{
+  display:flex;align-items:center;gap:8px;
+  color:var(--accent-gold);font-size:0.85rem;font-weight:700;
+  margin-top:12px;
+}
+.waiting-dot{width:8px;height:8px;border-radius:50%;background:var(--accent-gold);animation:pulse 1s infinite}
+.important-notice{
+  background:rgba(229,57,53,0.05);border:1px solid rgba(229,57,53,0.2);
+  border-radius:var(--radius);padding:16px;margin-bottom:16px;
+}
+.notice-title{
+  font-weight:700;color:var(--accent-gold);margin-bottom:10px;
+  font-size:0.9rem;text-transform:uppercase;letter-spacing:1px;
+}
+.notice-list{display:flex;flex-direction:column;gap:6px}
+.notice-item{font-size:0.82rem;color:var(--text-secondary);display:flex;align-items:flex-start;gap:6px}
+.notice-item::before{content:'⚠';flex-shrink:0;margin-top:1px}
+.notice-danger{
+  color:#ef5350;font-weight:700;font-size:0.85rem;
+  text-align:center;margin:12px 0;
+}
+.confirm-check-row{
+  display:flex;align-items:center;gap:10px;margin:16px 0;
+  padding:12px 16px;background:rgba(0,230,118,0.05);
+  border:1px solid rgba(0,230,118,0.2);border-radius:8px;cursor:pointer;
+}
+.confirm-check-row input{accent-color:var(--accent-green);width:18px;height:18px}
+.confirm-check-row label{font-size:0.9rem;color:var(--text-secondary);cursor:pointer;font-weight:600}
+
+/* ==============================
+   ADMIN PANEL
+============================== */
+.admin-panel{padding:32px}
+.admin-header{
+  background:linear-gradient(135deg,rgba(229,57,53,0.1),rgba(0,0,0,0));
+  border:1px solid rgba(229,57,53,0.2);border-radius:var(--radius);
+  padding:16px 24px;margin-bottom:32px;
+  display:flex;align-items:center;gap:12px;
+}
+.admin-icon{font-size:1.5rem}
+.admin-title{font-family:'Orbitron',monospace;font-weight:700;color:#ef5350;letter-spacing:2px}
+.admin-subtitle{font-size:0.85rem;color:var(--text-muted)}
+.admin-tabs{display:flex;gap:4px;margin-bottom:32px;overflow-x:auto;padding-bottom:4px}
+.admin-tab{
+  padding:10px 20px;border-radius:8px;font-weight:700;font-size:0.85rem;
+  text-transform:uppercase;letter-spacing:1px;white-space:nowrap;
+  background:transparent;color:var(--text-muted);
+  border:1px solid var(--border);transition:var(--transition);
+}
+.admin-tab.active,.admin-tab:hover{
+  background:rgba(229,57,53,0.1);color:#ef5350;border-color:rgba(229,57,53,0.3);
+}
+.admin-tab.active{background:rgba(229,57,53,0.15)}
+
+/* ==============================
+   MDM SOLUTION CARDS
+============================== */
+.solution-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;padding:40px 0}
+.solution-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.solution-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--glow-green)}
+.solution-lock-icon{
+  position:absolute;top:16px;right:16px;font-size:1.5rem;
+  color:var(--accent-gold);opacity:0.5;
+}
+.solution-title{
+  font-weight:700;font-size:1rem;color:var(--text-primary);
+  margin-bottom:8px;
+}
+.solution-desc{font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6}
+.solution-price-row{display:flex;align-items:center;justify-content:space-between}
+.solution-price{
+  font-family:'Orbitron',monospace;font-size:1.1rem;
+  font-weight:700;color:var(--accent-green);
+}
+
+/* ==============================
+   TOOL RENTAL
+============================== */
+.rent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;padding:40px 0}
+.rent-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;transition:var(--transition);
+}
+.rent-card:hover{border-color:var(--border-hover);box-shadow:var(--glow-green);transform:translateY(-4px)}
+.rent-img{height:160px;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(255,255,255,0.02)}
+.rent-img img{max-height:120px;object-fit:contain}
+.rent-body{padding:16px}
+.rent-title{font-weight:700;color:var(--text-primary);margin-bottom:12px}
+.rent-periods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.rent-period{
+  padding:8px;border-radius:8px;background:#071525;
+  border:1px solid var(--border);text-align:center;cursor:pointer;
+  transition:var(--transition);
+}
+.rent-period:hover,.rent-period.selected{border-color:var(--accent-green);background:rgba(0,230,118,0.08)}
+.rent-period-name{font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+.rent-period-price{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:700;color:var(--accent-green)}
+
+/* ==============================
+   SECURITY NOTIFICATION
+============================== */
+.security-notification{
+  display:none;position:fixed;top:90px;right:24px;z-index:1500;
+  max-width:400px;background:linear-gradient(145deg,#0d1e35,#071525);
+  border:1px solid rgba(229,57,53,0.4);border-radius:var(--radius-lg);
+  padding:20px;animation:slideInRight 0.4s ease;
+  box-shadow:0 20px 40px rgba(0,0,0,0.5),0 0 0 1px rgba(229,57,53,0.1);
+}
+.security-notification.show{display:block}
+@keyframes slideInRight{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.sec-notif-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-notif-icon{font-size:1.4rem;color:#ef5350}
+.sec-notif-title{font-weight:700;color:#ef5350;font-size:0.95rem}
+.sec-notif-close{margin-left:auto;font-size:1.2rem;color:var(--text-muted);cursor:pointer;transition:var(--transition)}
+.sec-notif-close:hover{color:#ef5350}
+.sec-notif-body{font-size:0.85rem;color:var(--text-secondary);line-height:1.6}
+.sec-notif-link{color:var(--accent-green);font-size:0.8rem;margin-top:8px;display:inline-block}
+
+/* ==============================
+   FREQUENTLY ORDER TOGGLE
+============================== */
+.freq-toggle-wrap{
+  margin:20px 0;padding:14px 18px;
+  background:rgba(0,230,118,0.04);border:1px solid rgba(0,230,118,0.15);
+  border-radius:var(--radius);display:flex;align-items:center;gap:12px;
+}
+.toggle-switch{
+  width:44px;height:24px;border-radius:12px;background:var(--border);
+  position:relative;cursor:pointer;transition:var(--transition);flex-shrink:0;
+}
+.toggle-switch.on{background:var(--accent-green)}
+.toggle-knob{
+  width:20px;height:20px;border-radius:50%;background:#fff;
+  position:absolute;top:2px;left:2px;transition:var(--transition);
+  box-shadow:0 2px 4px rgba(0,0,0,0.3);
+}
+.toggle-switch.on .toggle-knob{left:22px}
+.toggle-label{font-size:0.9rem;color:var(--text-secondary);font-weight:600;flex:1}
+.place-order-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:900;
+  background:linear-gradient(90deg,var(--accent-blue),#1976d2);
+  padding:16px 24px;display:none;align-items:center;justify-content:center;gap:16px;
+}
+.place-order-bar.show{display:flex}
+.place-order-btn{
+  background:#fff;color:var(--accent-blue);font-weight:900;
+  font-size:1rem;padding:12px 40px;border-radius:8px;
+  text-transform:uppercase;letter-spacing:2px;transition:var(--transition);
+}
+.place-order-btn:hover{background:#e3f2fd;transform:scale(1.02)}
+
+/* ==============================
+   ORDER INVOICE PAGE
+============================== */
+.invoice-box{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;max-width:600px;margin:40px auto;
+}
+.invoice-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border);
+}
+.invoice-title{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;color:var(--text-primary)}
+.invoice-id{font-size:0.85rem;color:var(--accent-green);font-family:'Orbitron',monospace}
+.invoice-tech{text-align:right;font-size:0.85rem;color:var(--text-secondary)}
+.invoice-tech strong{display:block;color:var(--accent-green);font-size:1rem}
+.invoice-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.03);
+  font-size:0.9rem;
+}
+.invoice-row:last-child{border-bottom:none}
+.invoice-label{color:var(--text-muted)}
+.invoice-value{color:var(--text-primary);font-weight:600}
+.invoice-total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px;background:rgba(0,230,118,0.05);
+  border:1px solid rgba(0,230,118,0.2);border-radius:var(--radius);
+  margin-top:16px;
+}
+.invoice-total-label{font-weight:700;font-size:1rem;color:var(--text-primary)}
+.invoice-total-value{
+  font-family:'Orbitron',monospace;font-size:1.4rem;
+  font-weight:700;color:var(--accent-green);
+}
+.usdt-auto-add{
+  text-align:center;padding:16px;margin-top:16px;
+  background:rgba(21,101,192,0.1);border:1px solid rgba(21,101,192,0.3);
+  border-radius:var(--radius);
+}
+.usdt-label{font-weight:700;color:#42a5f5;margin-bottom:12px;display:block}
+
+/* ==============================
+   WHATSAPP FLOAT
+============================== */
+.whatsapp-float{
+  position:fixed;bottom:24px;right:24px;z-index:800;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;box-shadow:0 4px 20px rgba(37,211,102,0.5);
+  animation:waBounce 2s ease-in-out infinite;transition:var(--transition);
+  text-decoration:none;
+}
+.whatsapp-float:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(37,211,102,0.7)}
+@keyframes waBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* ==============================
+   TOAST / NOTIFICATIONS
+============================== */
+.toast-container{position:fixed;top:90px;right:24px;z-index:2100;display:flex;flex-direction:column;gap:10px}
+.toast{
+  padding:14px 20px;border-radius:var(--radius);font-weight:600;font-size:0.9rem;
+  display:flex;align-items:center;gap:10px;min-width:280px;
+  animation:toastIn 0.3s ease both;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+@keyframes toastIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast-success{background:rgba(0,230,118,0.15);border:1px solid rgba(0,230,118,0.3);color:var(--accent-green)}
+.toast-error{background:rgba(229,57,53,0.15);border:1px solid rgba(229,57,53,0.3);color:#ef5350}
+.toast-info{background:rgba(33,150,243,0.15);border:1px solid rgba(33,150,243,0.3);color:#42a5f5}
+
+/* ==============================
+   LUMICASH PAYMENT
+============================== */
+.lumicash-info{
+  background:rgba(21,101,192,0.05);border:1px solid rgba(21,101,192,0.2);
+  border-radius:var(--radius);padding:20px;margin-bottom:16px;
+}
+.lumicash-number{
+  font-family:'Orbitron',monospace;font-size:1.4rem;
+  font-weight:700;color:#42a5f5;margin-bottom:4px;
+}
+.lumicash-label{font-size:0.8rem;color:var(--text-muted)}
+.upload-zone{
+  border:2px dashed rgba(0,230,118,0.3);border-radius:var(--radius);
+  padding:32px;text-align:center;cursor:pointer;transition:var(--transition);
+  margin-top:16px;
+}
+.upload-zone:hover{border-color:var(--accent-green);background:rgba(0,230,118,0.03)}
+.upload-icon{font-size:2.5rem;margin-bottom:8px;color:var(--text-muted)}
+.upload-text{font-size:0.9rem;color:var(--text-muted)}
+.upload-btn-label{
+  display:inline-block;margin-top:12px;padding:8px 20px;
+  border-radius:8px;background:rgba(0,230,118,0.1);
+  border:1px solid rgba(0,230,118,0.3);color:var(--accent-green);
+  font-weight:700;font-size:0.85rem;cursor:pointer;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+footer{
+  background:linear-gradient(180deg,var(--bg-secondary),#030810);
+  border-top:1px solid var(--border);padding:60px 0 40px;
+  margin-top:80px;position:relative;z-index:1;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;
+}
+.footer-brand .logo{margin-bottom:16px}
+.footer-desc{font-size:0.9rem;color:var(--text-muted);line-height:1.7;margin-bottom:20px}
+.footer-socials{display:flex;gap:10px;flex-wrap:wrap}
+.footer-social{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  transition:var(--transition);
+}
+.footer-social:hover{background:rgba(0,230,118,0.1);border-color:var(--accent-green);color:var(--accent-green);transform:translateY(-2px)}
+.footer-col h4{
+  font-family:'Orbitron',monospace;font-size:0.8rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;color:var(--text-primary);
+  margin-bottom:16px;
+}
+.footer-link{
+  display:block;font-size:0.875rem;color:var(--text-muted);
+  margin-bottom:10px;transition:var(--transition);
+  cursor:pointer;
+}
+.footer-link:hover{color:var(--accent-green);padding-left:6px}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:0.8rem;color:var(--text-muted)}
+.footer-copy span{color:var(--accent-green)}
+.footer-api-note{
+  font-size:0.75rem;color:var(--text-muted);
+  padding:4px 12px;background:rgba(0,230,118,0.05);
+  border:1px solid rgba(0,230,118,0.1);border-radius:10px;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+@media(max-width:768px){
+  .hero-visual{display:none}
+  .shop-layout{grid-template-columns:1fr}
+  .shop-sidebar{display:none}
+  .forum-layout{grid-template-columns:1fr}
+  .forum-sidebar{display:none}
+  .contact-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .dashboard-layout{grid-template-columns:1fr}
+  .dashboard-sidebar{display:none}
+  .dash-stats-row{grid-template-columns:repeat(2,1fr)}
+  .form-row{grid-template-columns:1fr}
+  .hero-stats{gap:24px}
+}
+@media(max-width:480px){
+  .btn-lg{padding:14px 28px;font-size:0.9rem}
+  .footer-grid{grid-template-columns:1fr}
+  .dash-stats-row{grid-template-columns:1fr 1fr}
+  .ad-slide-img{display:none}
+  .ad-content{padding-left:0}
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+.fade-in-up{animation:fadeInUp 0.6s ease both}
+.fade-in-up.delay-1{animation-delay:0.1s}
+.fade-in-up.delay-2{animation-delay:0.2s}
+.fade-in-up.delay-3{animation-delay:0.3s}
+.fade-in-up.delay-4{animation-delay:0.4s}
+.animate-on-scroll{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease}
+.animate-on-scroll.visible{opacity:1;transform:translateY(0)}
+
+/* ==============================
+   CREDITS REFILL
+============================== */
+.credits-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;padding:40px 0}
+.credit-tool-card{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:20px;transition:var(--transition);
+  cursor:pointer;
+}
+.credit-tool-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:var(--glow-green)}
+.credit-tool-img{height:80px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.credit-tool-img img{max-height:70px;object-fit:contain}
+.credit-tool-name{font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.credit-tool-sub{font-size:0.8rem;color:var(--text-muted);margin-bottom:12px}
+.credit-amount-row{display:flex;gap:8px;flex-wrap:wrap}
+.credit-chip{
+  padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700;
+  background:#071525;border:1px solid var(--border);color:var(--text-secondary);
+  cursor:pointer;transition:var(--transition);
+}
+.credit-chip:hover,.credit-chip.selected{background:rgba(0,230,118,0.1);border-color:var(--accent-green);color:var(--accent-green)}
+
+/* ==============================
+   LANGUAGE OVERLAY
+============================== */
+[data-lang] { display: none; }
+[data-lang].active-lang { display: initial; }
+span[data-lang].active-lang { display: inline; }
+p[data-lang].active-lang { display: block; }
+
+/* ==============================
+   SUPER EDITING
+============================== */
+.super-edit-form{
+  background:var(--gradient-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;max-width:700px;margin:40px auto;
+}
+.super-edit-title{
+  font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:700;
+  color:var(--accent-gold);margin-bottom:24px;letter-spacing:2px;
+  display:flex;align-items:center;gap:10px;
+}
+.step-indicator{
+  display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;
+}
+.step-ind{
+  padding:6px 16px;border-radius:20px;font-size:0.75rem;font-weight:700;
+  border:1px solid var(--border);color:var(--text-muted);cursor:pointer;
+  transition:var(--transition);
+}
+.step-ind.active{background:rgba(255,214,0,0.15);border-color:var(--accent-gold);color:var(--accent-gold)}
+.step-ind.done{background:rgba(0,230,118,0.1);border-color:var(--accent-green);color:var(--accent-green)}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND EFFECTS -->
+<div class="bg-grid"></div>
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/25768189000" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<!-- PLACE ORDER BAR -->
+<div class="place-order-bar" id="placeOrderBar">
+  <span style="color:#fff;font-weight:600">Ready to place your order?</span>
+  <button class="place-order-btn" onclick="openModal('paymentModal')">Place an Order</button>
+</div>
+
+<!-- SECURITY NOTIFICATION -->
+<div class="security-notification" id="securityNotif">
+  <div class="sec-notif-header">
+    <span class="sec-notif-icon">🔐</span>
+    <span class="sec-notif-title">Security Warning — GSMEDUCATE</span>
+    <span class="sec-notif-close" onclick="document.getElementById('securityNotif').classList.remove('show')">✕</span>
+  </div>
+  <div class="sec-notif-body">
+    Dear <strong id="clientNameNotif">Client</strong>, your API address has been viewed. If you didn't initiate this, please <strong>contact us immediately</strong>. You may be a victim of account theft.
+  </div>
+  <a href="#" class="sec-notif-link">Unsubscribe from security alerts</a>
+</div>
+
+<!-- ==============================
+     HEADER
+============================== -->
+<header id="header">
+  <div class="container">
+    <nav class="nav-inner">
+      <div class="logo" onclick="showPage('home')">
+        <img src="" alt="GSMEDUCATE Logo" class="logo-img" id="logoImg"
+          onerror="this.style.background='linear-gradient(135deg,#00e676,#00897b)';this.style.display='flex';this.style.alignItems='center';this.style.justifyContent='center'">
+        <div>
+          <div class="logo-text">GSM<span>EDUCATE</span></div>
+          <div class="logo-sub">All About Technology</div>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a class="nav-link active" onclick="showPage('home')">Home</a>
+        <div class="nav-dropdown">
+          <a class="nav-link" onclick="showPage('shop')">Shop ▾</a>
+          <div class="nav-dropdown-menu">
+            <a class="nav-dropdown-item" onclick="showPage('shop','boxes')">📦 Boxes & Dongles</a>
+            <a class="nav-dropdown-item" onclick="showPage('shop','cables')">🔌 Cables & Connectors</a>
+            <a class="nav-dropdown-item" onclick="showPage('shop','consumables')">🔧 UV, Paste, Irons</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a class="nav-link" onclick="showPage('services')">Services ▾</a>
+          <div class="nav-dropdown-menu">
+            <a class="nav-dropdown-item" onclick="showPage('solutions')">🔓 MDM Solutions</a>
+            <a class="nav-dropdown-item" onclick="showPage('credits')">💳 Credits Refill</a>
+            <a class="nav-dropdown-item" onclick="showPage('activation')">⚡ Tool Activation</a>
+            <a class="nav-dropdown-item" onclick="showPage('remote')">🌐 Remote Services</a>
+            <a class="nav-dropdown-item" onclick="showPage('rental')">🔄 Tool Rental</a>
+            <a class="nav-dropdown-item" onclick="showPage('superedit')">✏️ Super Editing</a>
+          </div>
+        </div>
+        <a class="nav-link" onclick="showPage('tutorials')">Tutorials</a>
+        <a class="nav-link" onclick="showPage('forum')">Forum</a>
+        <a class="nav-link" onclick="showPage('contact')">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" onclick="setLang('sw')">SW</button>
+        </div>
+        <div id="authButtons">
+          <button class="btn btn-outline btn-sm" onclick="openModal('authModal')">Login</button>
+          <button class="btn btn-primary btn-sm" onclick="openAuthTab('register')">Register</button>
+        </div>
+        <div id="userButtons" style="display:none">
+          <button class="btn btn-outline btn-sm" onclick="showPage('dashboard')">Dashboard</button>
+          <button class="btn btn-sm" style="background:rgba(229,57,53,0.1);color:#ef5350;border:1px solid rgba(229,57,53,0.3)" onclick="logout()">Logout</button>
+        </div>
+        <button class="btn btn-sm" style="background:rgba(229,57,53,0.1);color:#ef5350;border:1px solid rgba(229,57,53,0.3);display:none" id="adminBtn" onclick="showPage('admin')">⚙ Admin</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a class="nav-link" onclick="showPage('home');toggleMobile()">🏠 Home</a>
+    <a class="nav-link" onclick="showPage('shop');toggleMobile()">🛒 Shop</a>
+    <a class="nav-link" onclick="showPage('solutions');toggleMobile()">🔓 MDM Solutions</a>
+    <a class="nav-link" onclick="showPage('credits');toggleMobile()">💳 Credits Refill</a>
+    <a class="nav-link" onclick="showPage('activation');toggleMobile()">⚡ Activation</a>
+    <a class="nav-link" onclick="showPage('remote');toggleMobile()">🌐 Remote Services</a>
+    <a class="nav-link" onclick="showPage('rental');toggleMobile()">🔄 Tool Rental</a>
+    <a class="nav-link" onclick="showPage('tutorials');toggleMobile()">🎓 Tutorials</a>
+    <a class="nav-link" onclick="showPage('forum');toggleMobile()">💬 Forum</a>
+    <a class="nav-link" onclick="showPage('contact');toggleMobile()">📞 Contact</a>
+  </div>
+</header>
+
+<!-- ===========================
+     HOME PAGE
+=========================== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Professional GSM Services
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">Your All-In-One</span>
+        <span class="line2">GSM Platform</span>
+        <span class="line3">All About Technology</span>
+      </h1>
+      <p class="hero-desc">
+        Fast activations, credits refill, MDM unlock, remote repairs, GSM tools & professional training. Secure payments. 24/7 support.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" onclick="showPage('services')">
+          🚀 Explore Services
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="openAuthTab('register')">
+          📝 Get Started
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num" data-count="5000">5K+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Support</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5min</span>
+          <span class="stat-label">Avg Delivery</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Secure</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-phones">
+        <div class="phone-card phone-card-sm1 animate-on-scroll">
+          <div style="font-size:2rem;margin-bottom:8px">🔓</div>
+          <div style="font-weight:700;font-size:0.8rem;color:var(--accent-green)">MDM Unlocked</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px">5 min delivery</div>
+        </div>
+        <div class="phone-card phone-card-main animate-on-scroll" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="font-size:4rem;margin-bottom:12px">📱</div>
+          <div style="font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;color:var(--accent-green);text-align:center">GSMEDUCATE</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);margin-top:8px">gsmeducate.com</div>
+          <div style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <span class="badge badge-green">Fast</span>
+            <span class="badge badge-gold">Trusted</span>
+            <span class="badge" style="background:rgba(33,150,243,0.15);color:#42a5f5;border:1px solid rgba(33,150,243,0.3)">Secure</span>
+          </div>
+        </div>
+        <div class="phone-card phone-card-sm2 animate-on-scroll">
+          <div style="font-size:2rem;margin-bottom:8px">💳</div>
+          <div style="font-weight:700;font-size:0.8rem;color:var(--accent-gold)">Credits Refilled</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px">Instant delivery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT SLIDER -->
+  <section class="slider-section">
+    <div class="container">
+      <div class="section-title animate-on-scroll">🛒 Featured Products</div>
+    </div>
+    <div class="slider-track-wrapper">
+      <div class="slider-track" id="sliderTrack">
+        <!-- Slides will be inserted by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVERTISING BANNERS -->
+  <section class="ad-section">
+    <div class="container">
+      <div class="ad-banner" id="adBanner">
+        <button class="ad-nav-btn ad-prev" onclick="adNav(-1)">‹</button>
+        <button class="ad-nav-btn ad-next" onclick="adNav(1)">›</button>
+        <div class="ad-dots" id="adDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-title animate-on-scroll">⚡ Our Services</div>
+      <div class="services-grid">
+        <div class="service-card animate-on-scroll delay-1" onclick="showPage('solutions')">
+          <div class="service-icon">🔓</div>
+          <div class="service-title">MDM Solutions</div>
+          <p class="service-desc">Professional MDM unlock for all brands — Samsung, Huawei, OPPO, Xiaomi, iPhone, Tecno and more. Fast & reliable.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-2" onclick="showPage('credits')">
+          <div class="service-icon">💳</div>
+          <div class="service-title">Credits Refill</div>
+          <p class="service-desc">Low prices and fast delivery for UMT, Chimera, Octoplus, EasyJTAG, CM2, Pandora, UnlockTool and many more.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-3" onclick="showPage('remote')">
+          <div class="service-icon">🌐</div>
+          <div class="service-title">Remote Services</div>
+          <p class="service-desc">Remote IMEI repair, FRP bypass, Huawei ID removal and more. Expert technicians connected via AnyDesk.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-1" onclick="showPage('shop')">
+          <div class="service-icon">📦</div>
+          <div class="service-title">GSM Tools & Shop</div>
+          <p class="service-desc">Boxes, dongles, cables, connectors, UV green, soldering pastes, soldering irons. Quality products at best prices.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-2" onclick="showPage('activation')">
+          <div class="service-icon">⚡</div>
+          <div class="service-title">Tool Activation</div>
+          <p class="service-desc">Quick activation for all major GSM tools. Provide your serial number and get activated within minutes.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-3" onclick="showPage('rental')">
+          <div class="service-icon">🔄</div>
+          <div class="service-title">Tool Rental</div>
+          <p class="service-desc">Rent professional GSM tools hourly, daily, weekly or monthly. Access premium tools without full purchase.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-1" onclick="showPage('tutorials')">
+          <div class="service-icon">🎓</div>
+          <div class="service-title">GSM Training</div>
+          <p class="service-desc">Beginner, Intermediate, Advanced & Expert courses. Learn mobile repair, software flashing and more.</p>
+          <div class="service-arrow">→</div>
+        </div>
+        <div class="service-card animate-on-scroll delay-2" onclick="showPage('superedit')">
+          <div class="service-icon">✏️</div>
+          <div class="service-title">Super Editing</div>
+          <p class="service-desc">Expert Tecno super editing service. Latest models supported. Provide your model and version for instant service.</p>
+          <div class="service-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL LINKS -->
+  <div class="container">
+    <div class="social-links-bar">
+      <span style="font-size:0.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Connect With Us</span>
+      <a class="social-link" href="https://www.facebook.com/profile.php?id=100082908953413" target="_blank"><span class="social-icon">📘</span>Facebook</a>
+      <a class="social-link" href="https://vm.tiktok.com/ZS98oe5Bvf8Fe-BhCZh/" target="_blank"><span class="social-icon">🎵</span>TikTok</a>
+      <a class="social-link" href="https://x.com/gsmeducate84405" target="_blank"><span class="social-icon">🐦</span>X (Twitter)</a>
+      <a class="social-link" href="https://www.instagram.com/gsmeducate" target="_blank"><span class="social-icon">📸</span>Instagram</a>
+      <a class="social-link" href="mailto:gsmeducate@gmail.com"><span class="social-icon">📧</span>Email</a>
+      <a class="social-link" href="https://wa.me/25768189000" target="_blank"><span class="social-icon">💬</span>WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     SHOP PAGE
+=========================== -->
+<div class="page" id="page-shop">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">🛒 GSM Tools Shop</div>
+    <div class="shop-layout">
+      <div class="shop-sidebar">
+        <div class="filter-group">
+          <span class="filter-label">Category</span>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox" checked><label>Boxes & Dongles</label><span class="count">12</span></label>
+            <label class="filter-option"><input type="checkbox" checked><label>Cables</label><span class="count">8</span></label>
+            <label class="filter-option"><input type="checkbox" checked><label>Connectors</label><span class="count">15</span></label>
+            <label class="filter-option"><input type="checkbox"><label>UV Green</label><span class="count">4</span></label>
+            <label class="filter-option"><input type="checkbox"><label>Soldering Paste</label><span class="count">6</span></label>
+            <label class="filter-option"><input type="checkbox"><label>Soldering Irons</label><span class="count">3</span></label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Price Range</span>
+          <input type="range" min="1" max="500" value="500" style="width:100%;accent-color:var(--accent-green)">
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-top:4px"><span>$1</span><span>$500</span></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">Brand</span>
+          <div class="filter-options">
+            <label class="filter-option"><input type="checkbox"><label>Chimera</label></label>
+            <label class="filter-option"><input type="checkbox"><label>UMT</label></label>
+            <label class="filter-option"><input type="checkbox"><label>Octoplus</label></label>
+            <label class="filter-option"><input type="checkbox"><label>CM2</label></label>
+            <label class="filter-option"><input type="checkbox"><label>Easy JTAG</label></label>
+            <label class="filter-option"><input type="checkbox"><label>Pandora</label></label>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="shop-top">
+          <div class="shop-search">
+            <span class="shop-search-icon">🔍</span>
+            <input type="text" placeholder="Search products...">
+          </div>
+          <select class="form-select" style="width:auto;padding:10px 36px 10px 14px">
+            <option>Sort: Popular</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+          </select>
+          <button class="admin-add-btn" id="shopAdminBtn" style="display:none" onclick="openAddProductModal()">
+            ➕ Add Product
+          </button>
+        </div>
+        <div class="shop-products" id="shopProducts"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     SOLUTIONS PAGE
+=========================== -->
+<div class="page" id="page-solutions">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">🔓 MDM Solutions</div>
+    <p style="color:var(--text-secondary);margin-bottom:12px;max-width:600px">
+      Unlock any MDM-locked device quickly and securely. Our expert team handles Samsung, Huawei, OPPO, Vivo, iPhone, Android, and more.
+    </p>
+    <button class="admin-add-btn" id="solutionAdminBtn" style="display:none;margin-bottom:24px" onclick="openAddSolutionModal()">
+      ➕ Add New Solution
+    </button>
+    <div class="solution-grid" id="solutionGrid"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     CREDITS REFILL
+=========================== -->
+<div class="page" id="page-credits">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">💳 Credits Refill</div>
+    <p style="color:var(--text-secondary);margin-bottom:12px;max-width:600px">
+      Fast credits refill for all major GSM tools. Low prices and instant delivery (1–10 min average).
+    </p>
+    <button class="admin-add-btn" id="creditsAdminBtn" style="display:none;margin-bottom:24px" onclick="openAddCreditModal()">
+      ➕ Add New Tool
+    </button>
+    <div class="credits-tools" id="creditsGrid"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     ACTIVATION PAGE
+=========================== -->
+<div class="page" id="page-activation">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">⚡ Tool Activation</div>
+    <div style="max-width:700px;margin:0 auto 40px">
+      <div class="card">
+        <h3 style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--text-primary);margin-bottom:20px;letter-spacing:2px">SELECT TOOL TO ACTIVATE</h3>
+        <div class="form-group">
+          <label class="form-label">Select Tool</label>
+          <select class="form-select">
+            <option>-- Select Tool --</option>
+            <option>Chimera Tool Pro</option>
+            <option>UMT Pro</option>
+            <option>Octoplus Pro</option>
+            <option>CM2 Dongle</option>
+            <option>Easy JTAG Plus</option>
+            <option>Pandora Box</option>
+            <option>F64 Box</option>
+            <option>Unlock Tool</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Serial Number / Box Serial</label>
+            <input type="text" class="form-input" placeholder="Enter serial number...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" placeholder="Your username...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email for Response</label>
+          <input type="email" class="form-input" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes / Comments</label>
+          <textarea class="form-textarea" placeholder="Any additional information..."></textarea>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Your Balance</div>
+            <div style="font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:700;color:var(--accent-green)" id="actBalance">$0.00</div>
+            <div style="font-size:0.7rem;color:var(--text-muted)">⏱ 1–10min delivery · 5min average</div>
+          </div>
+          <div class="freq-toggle-wrap" style="flex:1;min-width:200px">
+            <div class="toggle-switch" id="actToggle" onclick="toggleFreq('actToggle','actOrderBar')"><div class="toggle-knob"></div></div>
+            <span class="toggle-label">Do you want to use frequently?</span>
+          </div>
+        </div>
+        <div style="margin-top:20px" id="actOrderBar" class="place-order-inline" style="display:none">
+          <button class="btn btn-primary" style="width:100%" onclick="goToInvoice('Tool Activation')">Place an Order →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     REMOTE SERVICES
+=========================== -->
+<div class="page" id="page-remote">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">🌐 Remote Services</div>
+    <div class="services-grid" style="padding:20px 0">
+      <div class="service-card" onclick="openRemoteOrder('IMEI Repair')">
+        <div class="service-icon">📋</div>
+        <div class="service-title">IMEI Repair</div>
+        <p class="service-desc">Remote IMEI write and repair for Samsung, Xiaomi, Tecno and others.</p>
+        <div class="service-arrow">→ Order Now</div>
+      </div>
+      <div class="service-card" onclick="openRemoteOrder('FRP Bypass')">
+        <div class="service-icon">🛡️</div>
+        <div class="service-title">FRP Bypass</div>
+        <p class="service-desc">Google FRP lock removal for all Android brands via remote connection.</p>
+        <div class="service-arrow">→ Order Now</div>
+      </div>
+      <div class="service-card" onclick="openRemoteOrder('Huawei ID Remove')">
+        <div class="service-icon">🔐</div>
+        <div class="service-title">Huawei ID Remove</div>
+        <p class="service-desc">Huawei account / ID removal on all models without data loss.</p>
+        <div class="service-arrow">→ Order Now</div>
+      </div>
+      <div class="service-card" onclick="openRemoteOrder('Network Unlock')">
+        <div class="service-icon">📡</div>
+        <div class="service-title">Network Unlock</div>
+        <p class="service-desc">Carrier network SIM unlock via remote for all carriers worldwide.</p>
+        <div class="service-arrow">→ Order Now</div>
+      </div>
+    </div>
+    <button class="admin-add-btn" id="remoteAdminBtn" style="display:none;margin-top:16px" onclick="toast('Add Remote Service form coming...','info')">
+      ➕ Add Remote Service
+    </button>
+    <!-- Remote Order Form -->
+    <div class="card" style="max-width:700px;margin:32px auto;display:none" id="remoteOrderForm">
+      <h3 style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--accent-green);margin-bottom:20px;letter-spacing:2px" id="remoteFormTitle">REMOTE SERVICE ORDER</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">AnyDesk Address</label>
+          <input type="text" class="form-input" placeholder="e.g. 123 456 789">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Device Model</label>
+          <input type="text" class="form-input" placeholder="e.g. Samsung A14">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email for Response</label>
+        <input type="email" class="form-input" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes / Comments</label>
+        <textarea class="form-textarea" placeholder="Describe your issue in detail..."></textarea>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+        <div>
+          <div style="font-size:0.75rem;color:var(--text-muted)">Balance</div>
+          <div style="font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--accent-green)" id="remoteBalance">$0.00</div>
+          <div style="font-size:0.7rem;color:var(--text-muted)">⏱ 1–10min delivery</div>
+        </div>
+        <div class="freq-toggle-wrap" style="flex:1;min-width:200px">
+          <div class="toggle-switch" id="remoteToggle" onclick="toggleFreq('remoteToggle','remoteOrderBtn')"><div class="toggle-knob"></div></div>
+          <span class="toggle-label">Use frequently?</span>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="remoteOrderBtn" style="width:100%;display:none" onclick="goToInvoice('Remote Service')">Place an Order →</button>
+      <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="document.getElementById('remoteOrderForm').style.display='none'">← Back to Services</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     RENTAL PAGE
+=========================== -->
+<div class="page" id="page-rental">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">🔄 Tool Rental</div>
+    <p style="color:var(--text-secondary);margin-bottom:24px">Rent professional GSM tools at affordable rates. Choose your period.</p>
+    <div class="rent-grid" id="rentGrid"></div>
+    <button class="admin-add-btn" id="rentalAdminBtn" style="display:none;margin-top:16px" onclick="toast('Add Rental Tool form...','info')">
+      ➕ Add Tool for Rent
+    </button>
+  </div>
+</div>
+
+<!-- ===========================
+     SUPER EDITING PAGE
+=========================== -->
+<div class="page" id="page-superedit">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">✏️ Super Editing — Tecno</div>
+    <div class="super-edit-form">
+      <div class="super-edit-title">🛠️ Super Editing Service</div>
+      <div class="step-indicator">
+        <div class="step-ind active" id="seStep1">① Phone Model</div>
+        <div class="step-ind" id="seStep2">② Version</div>
+        <div class="step-ind" id="seStep3">③ Details</div>
+        <div class="step-ind" id="seStep4">④ Confirm</div>
+      </div>
+      <div id="seSection1">
+        <div class="form-group">
+          <label class="form-label">a) Phone Model</label>
+          <select class="form-select">
+            <option>-- Select Tecno Model --</option>
+            <option>Tecno Camon 30</option><option>Tecno Camon 20</option>
+            <option>Tecno Spark 20</option><option>Tecno Phantom X2</option>
+            <option>Tecno Pop 8</option><option>Tecno Pova 6</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="seNext(1)">Next →</button>
+      </div>
+      <div id="seSection2" style="display:none">
+        <div class="form-group">
+          <label class="form-label">b) Firmware Version</label>
+          <input type="text" class="form-input" placeholder="e.g. A14_V3.1_20241201">
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" onclick="seBack(2)">← Back</button>
+          <button class="btn btn-primary" onclick="seNext(2)">Next →</button>
+        </div>
+      </div>
+      <div id="seSection3" style="display:none">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Email for Response</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Your AnyDesk ID</label>
+            <input type="text" class="form-input" placeholder="Optional">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes / Comments</label>
+          <textarea class="form-textarea" placeholder="Describe what you need..."></textarea>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="btn btn-outline" onclick="seBack(3)">← Back</button>
+          <button class="btn btn-primary" onclick="seNext(3)">Next →</button>
+        </div>
+      </div>
+      <div id="seSection4" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+          <div>
+            <div style="font-size:0.75rem;color:var(--text-muted)">Your Balance</div>
+            <div style="font-family:'Orbitron',monospace;font-size:1.4rem;color:var(--accent-green)" id="seBalance">$0.00</div>
+            <div style="font-size:0.7rem;color:var(--text-muted)">⏱ 1–10min · 5min avg</div>
+          </div>
+          <div class="freq-toggle-wrap" style="flex:1;min-width:200px">
+            <div class="toggle-switch" id="seToggle" onclick="toggleFreq('seToggle','seOrderBtn')"><div class="toggle-knob"></div></div>
+            <span class="toggle-label">Use frequently?</span>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="seOrderBtn" style="width:100%;display:none" onclick="goToInvoice('Super Editing')">Place an Order →</button>
+        <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="seBack(4)">← Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     TUTORIALS PAGE
+=========================== -->
+<div class="page" id="page-tutorials">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">🎓 GSM Tutorials</div>
+    <div style="display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm level-filter active-filter" data-filter="all">All</button>
+      <button class="btn btn-outline btn-sm level-filter" data-filter="beginner">Beginner</button>
+      <button class="btn btn-outline btn-sm level-filter" data-filter="intermediate">Intermediate</button>
+      <button class="btn btn-outline btn-sm level-filter" data-filter="advanced">Advanced</button>
+      <button class="btn btn-outline btn-sm level-filter" data-filter="expert">Expert</button>
+      <button class="admin-add-btn" id="tutAdminBtn" style="display:none;margin-left:auto" onclick="toast('Upload tutorial form...','info')">
+        ➕ Upload Tutorial
+      </button>
+    </div>
+    <div class="tutorials-grid" id="tutorialsGrid"></div>
+  </div>
+</div>
+
+<!-- ===========================
+     FORUM PAGE
+=========================== -->
+<div class="page" id="page-forum">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">💬 Community Forum</div>
+    <div class="forum-layout">
+      <div>
+        <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" onclick="openModal('newTopicModal')">➕ New Topic</button>
+          <input type="text" class="form-input" placeholder="Search forum..." style="flex:1;min-width:200px;padding:10px 16px">
+        </div>
+        <div class="forum-topics" id="forumTopics"></div>
+      </div>
+      <div class="forum-sidebar">
+        <div class="card">
+          <h4>📊 Forum Stats</h4>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted);font-size:0.85rem">Topics</span><strong style="color:var(--accent-green)">48</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted);font-size:0.85rem">Replies</span><strong style="color:var(--accent-green)">312</strong></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted);font-size:0.85rem">Members</span><strong style="color:var(--accent-green)">1,204</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <h4>🏷️ Categories</h4>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="nav-dropdown-item" style="cursor:pointer">📱 Software Solutions</div>
+            <div class="nav-dropdown-item" style="cursor:pointer">🔧 Hardware Repair</div>
+            <div class="nav-dropdown-item" style="cursor:pointer">🔓 Unlock & FRP</div>
+            <div class="nav-dropdown-item" style="cursor:pointer">💡 Tips & Tricks</div>
+            <div class="nav-dropdown-item" style="cursor:pointer">❓ Help & Support</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     CONTACT PAGE
+=========================== -->
+<div class="page" id="page-contact">
+  <div style="padding-top:90px" class="container">
+    <div class="section-title">📞 Contact Us</div>
+    <div class="contact-layout">
+      <div>
+        <h2 style="font-family:'Orbitron',monospace;font-size:1.3rem;color:var(--text-primary);margin-bottom:24px;letter-spacing:2px">GET IN TOUCH</h2>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-detail"><strong>Website</strong><span>gsmeducate.com</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-detail"><strong>Email</strong><span>gsmeducate@gmail.com<br>gsmeducate1st@gmail.com</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-detail"><strong>WhatsApp / Tel</strong><span>+257 68189000</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📘</div>
+          <div class="contact-detail"><strong>Facebook</strong><a href="https://www.facebook.com/profile.php?id=100082908953413" target="_blank" style="color:var(--accent-green)">GSMEDUCATE Facebook</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🎵</div>
+          <div class="contact-detail"><strong>TikTok</strong><a href="https://vm.tiktok.com/ZS98oe5Bvf8Fe-BhCZh/" target="_blank" style="color:var(--accent-green)">@gsmeducate</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <div class="contact-detail"><strong>Instagram</strong><a href="https://www.instagram.com/gsmeducate" target="_blank" style="color:var(--accent-green)">@gsmeducate</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🐦</div>
+          <div class="contact-detail"><strong>X (Twitter)</strong><a href="https://x.com/gsmeducate84405" target="_blank" style="color:var(--accent-green)">@gsmeducate84405</a></div>
+        </div>
+        <div style="margin-top:24px;padding:16px;background:rgba(0,230,118,0.05);border:1px solid rgba(0,230,118,0.2);border-radius:var(--radius)">
+          <div style="font-weight:700;color:var(--accent-green);margin-bottom:6px">⚡ Fast Response</div>
+          <div style="font-size:0.85rem;color:var(--text-muted)">WhatsApp support answered within 5 minutes maximum. Available 24/7.</div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <h3 style="font-family:'Orbitron',monospace;font-size:1rem;color:var(--text-primary);margin-bottom:24px;letter-spacing:2px">SEND AN INQUIRY</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select">
+            <option>Technical Support</option>
+            <option>Payment Issue</option>
+            <option>Service Inquiry</option>
+            <option>Tool Activation</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Describe your inquiry in detail..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="toast('Message sent! We will reply within 5 minutes.','success')">
+          📤 Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     CLIENT DASHBOARD
+=========================== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard-layout">
+    <div class="dashboard-sidebar">
+      <div class="client-profile">
+        <div class="client-avatar">
+          <span id="avatarInitial">C</span>
+          <div class="client-status-dot"></div>
+        </div>
+        <div class="client-hover-card">
+          <div class="client-name" id="dashClientName">Client Name</div>
+          <div class="client-rank">⭐ Client</div>
+          <div class="client-email" id="dashClientEmail">client@email.com</div>
+          <div class="client-hover-menu">
+            <div class="hover-menu-item"><span class="mi-icon">👤</span> My Profile</div>
+            <div class="hover-menu-item" onclick="openModal('addFundsModal')"><span class="mi-icon">➕</span> Add Funds</div>
+            <div class="hover-menu-item"><span class="mi-icon">🔑</span> API Access</div>
+            <div class="hover-menu-item"><span class="mi-icon">📄</span> My Invoice</div>
+            <div class="hover-menu-item"><span class="mi-icon">📧</span> My Mail</div>
+            <div class="hover-menu-item"><span class="mi-icon">📊</span> My Statement</div>
+            <div class="hover-menu-item"><span class="mi-icon">🔄</span> Credit Transfer</div>
+            <div class="hover-menu-item"><span class="mi-icon">📨</span> Email Preference</div>
+            <div class="hover-menu-item"><span class="mi-icon">🎫</span> My Tickets</div>
+            <div class="hover-menu-item"><span class="mi-icon">📡</span> Service Status</div>
+            <div class="hover-menu-item"><span class="mi-icon">🔔</span> Subscription</div>
+            <div class="hover-menu-item"><span class="mi-icon">📱</span> Install App</div>
+            <div class="hover-menu-divider"></div>
+            <div class="hover-menu-last-login">Last Login: Today, 09:42 AM<br>IP: 197.xxx.xxx.xxx</div>
+            <div class="hover-menu-divider"></div>
+            <div class="hover-menu-item" style="color:#ef5350" onclick="logout()"><span class="mi-icon">🚪</span> Logout</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-balance">
+        <div class="balance-label">My Balance</div>
+        <div class="balance-amount" id="sidebarBalance">$0.00</div>
+        <div class="balance-usdt">USDT</div>
+        <button class="balance-add-btn" onclick="openModal('addFundsModal')">➕ Add Funds</button>
+        <div class="balance-notes">⏱ 1–10min delivery<br>5min average delivery time</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-nav-item active" onclick="switchDashTab('overview')"><span class="nav-icon">🏠</span> Client Area</div>
+        <div class="sidebar-nav-item" onclick="switchDashTab('order')"><span class="nav-icon">📦</span> Place an Order</div>
+        <div class="sidebar-nav-item" onclick="switchDashTab('history')"><span class="nav-icon">📋</span> Order History</div>
+        <div class="sidebar-nav-item" onclick="switchDashTab('profile')"><span class="nav-icon">👤</span> My Profile</div>
+        <div class="sidebar-nav-item" onclick="openModal('addFundsModal')"><span class="nav-icon">➕</span> Add Funds</div>
+        <div class="sidebar-nav-item" onclick="showPage('solutions')"><span class="nav-icon">🔓</span> MDM Solutions</div>
+        <div class="sidebar-nav-item" onclick="showPage('credits')"><span class="nav-icon">💳</span> Credits Refill</div>
+        <div class="sidebar-nav-item" onclick="showPage('remote')"><span class="nav-icon">🌐</span> Remote Services</div>
+        <div class="sidebar-nav-item" onclick="showPage('rental')"><span class="nav-icon">🔄</span> Tool Rental</div>
+        <div class="sidebar-nav-item" onclick="showPage('superedit')"><span class="nav-icon">✏️</span> Super Editing</div>
+      </nav>
+    </div>
+    <div class="dashboard-main">
+      <!-- OVERVIEW TAB -->
+      <div id="tab-overview">
+        <div class="section-title">📊 Client Area</div>
+        <div class="dash-stats-row">
+          <div class="dash-stat">
+            <div class="dash-stat-label">Total Spent</div>
+            <div class="dash-stat-value green" id="totalSpent">$0.00</div>
+            <div class="dash-stat-change">All time</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Current Balance</div>
+            <div class="dash-stat-value green" id="currentBalance">$0.00</div>
+            <div class="dash-stat-change">Available</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Total Orders</div>
+            <div class="dash-stat-value gold" id="totalOrders">0</div>
+            <div class="dash-stat-change">All services</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-stat-label">Success Rate</div>
+            <div class="dash-stat-value green">100%</div>
+            <div class="dash-stat-change">Processing</div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <h4 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--text-primary);letter-spacing:1px">RECENT ACTIVITY</h4>
+            <button class="btn btn-outline btn-sm" onclick="switchDashTab('history')">View All</button>
+          </div>
+          <div style="text-align:center;padding:40px;color:var(--text-muted)">
+            <div style="font-size:3rem;margin-bottom:12px">📋</div>
+            <div>No recent orders yet. <a style="color:var(--accent-green);cursor:pointer" onclick="switchDashTab('order')">Place your first order</a></div>
+          </div>
+        </div>
+      </div>
+      <!-- ORDER TAB -->
+      <div id="tab-order" style="display:none">
+        <div class="section-title">📦 Place an Order</div>
+        <div class="services-grid">
+          <div class="service-card" onclick="showPage('solutions')">
+            <div class="service-icon">🔓</div>
+            <div class="service-title">Special / Quick Service</div>
+            <p class="service-desc">MDM unlock, activations & more. Fastest delivery.</p>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="service-card" onclick="showPage('credits')">
+            <div class="service-icon">🖥️</div>
+            <div class="service-title">Server & Cards Services</div>
+            <p class="service-desc">Credits refill, server top-ups, game cards.</p>
+            <div class="service-arrow">→</div>
+          </div>
+          <div class="service-card" onclick="showPage('remote')">
+            <div class="service-icon">⚙️</div>
+            <div class="service-title">Custom Services</div>
+            <p class="service-desc">Remote repair, IMEI, FRP, custom requests.</p>
+            <div class="service-arrow">→</div>
+          </div>
+        </div>
+      </div>
+      <!-- HISTORY TAB -->
+      <div id="tab-history" style="display:none">
+        <div class="section-title">📋 Order History</div>
+        <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap">
+          <button class="btn btn-outline btn-sm">All Orders</button>
+          <button class="btn btn-outline btn-sm">Special</button>
+          <button class="btn btn-outline btn-sm">Server</button>
+          <button class="btn btn-outline btn-sm">Custom</button>
+          <button class="btn btn-outline btn-sm">R Orders</button>
+          <button class="btn btn-outline btn-sm">Retail</button>
+          <button class="btn btn-outline btn-sm">Advanced</button>
+          <input type="date" class="form-input" style="width:auto;padding:8px 12px">
+        </div>
+        <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
+          <div class="dash-stat" style="flex:1;min-width:120px"><div class="dash-stat-label">Successful</div><div class="dash-stat-value green">0</div></div>
+          <div class="dash-stat" style="flex:1;min-width:120px"><div class="dash-stat-label">Pending</div><div class="dash-stat-value gold">0</div></div>
+          <div class="dash-stat" style="flex:1;min-width:120px"><div class="dash-stat-label">Failed</div><div class="dash-stat-value red">0</div></div>
+        </div>
+        <div class="card">
+          <div class="orders-table-wrap">
+            <table class="orders-table">
+              <thead><tr>
+                <th>Order ID</th><th>Service</th><th>Date</th>
+                <th>Amount</th><th>Status</th><th>Action</th>
+              </tr></thead>
+              <tbody>
+                <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">No orders yet. Start shopping to see your history here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- PROFILE TAB -->
+      <div id="tab-profile" style="display:none">
+        <div class="section-title">👤 My Profile</div>
+        <div class="card" style="max-width:600px">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="profileName" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="profileEmail" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phone</label>
+            <input type="tel" class="form-input" placeholder="+257 ...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-select" id="regCountry">
+              <option>Burundi</option><option>Kenya</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Uganda</option><option>DRC</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">New Password</label>
+            <input type="password" class="form-input" placeholder="Leave blank to keep current">
+          </div>
+          <button class="btn btn-primary" onclick="toast('Profile updated successfully!','success')">💾 Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     ADMIN PANEL
+=========================== -->
+<div class="page" id="page-admin">
+  <div style="padding-top:90px">
+    <div class="admin-panel">
+      <div class="admin-header">
+        <span class="admin-icon">⚙️</span>
+        <div>
+          <div class="admin-title">ADMIN PANEL — GSMEDUCATE</div>
+          <div class="admin-subtitle">Full control over products, prices, users, orders, and content</div>
+        </div>
+      </div>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('products')">🛒 Products</button>
+        <button class="admin-tab" onclick="switchAdminTab('solutions')">🔓 Solutions</button>
+        <button class="admin-tab" onclick="switchAdminTab('credits')">💳 Credits</button>
+        <button class="admin-tab" onclick="switchAdminTab('remote')">🌐 Remote</button>
+        <button class="admin-tab" onclick="switchAdminTab('orders')">📋 Orders</button>
+        <button class="admin-tab" onclick="switchAdminTab('users')">👥 Users</button>
+        <button class="admin-tab" onclick="switchAdminTab('forum')">💬 Forum Approval</button>
+        <button class="admin-tab" onclick="switchAdminTab('tutorials')">🎓 Tutorials</button>
+        <button class="admin-tab" onclick="switchAdminTab('payments')">💰 Payments</button>
+        <button class="admin-tab" onclick="switchAdminTab('settings')">⚙️ Settings</button>
+      </div>
+      <!-- Products Tab -->
+      <div id="admin-tab-products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px">MANAGE PRODUCTS</h3>
+          <button class="btn btn-primary btn-sm" onclick="openAddProductModal()">➕ Add New Product</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="orders-table">
+            <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+            <tbody id="adminProductsTable"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="admin-tab-solutions" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px">MANAGE MDM SOLUTIONS</h3>
+          <button class="btn btn-primary btn-sm" onclick="openAddSolutionModal()">➕ Add Solution</button>
+        </div>
+        <p style="color:var(--text-secondary);margin-bottom:16px;font-size:0.9rem">Upload MDM solutions with passwords. Clients pay to download.</p>
+        <div class="card" style="max-width:600px">
+          <div class="form-group"><label class="form-label">Solution Name</label><input type="text" class="form-input" placeholder="e.g. Samsung A14 MDM Unlock"></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Price (USDT)</label><input type="number" class="form-input" placeholder="0.00"></div>
+            <div class="form-group"><label class="form-label">Password</label><input type="password" class="form-input" placeholder="Solution password"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Describe this solution..."></textarea></div>
+          <div class="form-group"><label class="form-label">Upload Solution File</label><div class="upload-zone"><div class="upload-icon">📁</div><div class="upload-text">Drag & drop file here</div><label class="upload-btn-label">Browse File</label></div></div>
+          <button class="btn btn-primary" onclick="toast('Solution added successfully!','success')">💾 Save Solution</button>
+        </div>
+      </div>
+      <div id="admin-tab-credits" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px">MANAGE CREDITS TOOLS</h3>
+          <button class="btn btn-primary btn-sm" onclick="toast('Add credits tool modal...','info')">➕ Add Tool</button>
+        </div>
+        <p style="color:var(--text-secondary);font-size:0.9rem">Manage credit tools, prices, and descriptions.</p>
+      </div>
+      <div id="admin-tab-remote" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px">MANAGE REMOTE SERVICES</h3>
+          <button class="btn btn-primary btn-sm">➕ Add Service</button>
+        </div>
+      </div>
+      <div id="admin-tab-orders" style="display:none">
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px;margin-bottom:24px">ALL ORDERS</h3>
+        <div class="dash-stats-row" style="margin-bottom:24px">
+          <div class="dash-stat"><div class="dash-stat-label">Total Orders</div><div class="dash-stat-value gold">0</div></div>
+          <div class="dash-stat"><div class="dash-stat-label">Completed</div><div class="dash-stat-value green">0</div></div>
+          <div class="dash-stat"><div class="dash-stat-label">Pending</div><div class="dash-stat-value gold">0</div></div>
+          <div class="dash-stat"><div class="dash-stat-label">Revenue</div><div class="dash-stat-value green">$0.00</div></div>
+        </div>
+        <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>ID</th><th>Client</th><th>Service</th><th>Amount</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody><tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">No orders yet.</td></tr></tbody></table></div>
+      </div>
+      <div id="admin-tab-users" style="display:none">
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px;margin-bottom:24px">MANAGE USERS</h3>
+        <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th>Name</th><th>Email</th><th>Rank</th><th>Balance</th><th>Orders</th><th>Actions</th></tr></thead><tbody><tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)">No users registered yet.</td></tr></tbody></table></div>
+      </div>
+      <div id="admin-tab-forum" style="display:none">
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px;margin-bottom:24px">FORUM — TOPIC APPROVAL</h3>
+        <div class="card"><div style="text-align:center;padding:40px;color:var(--text-muted)">No pending topics to approve.</div></div>
+      </div>
+      <div id="admin-tab-tutorials" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
+          <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px">MANAGE TUTORIALS</h3>
+          <button class="btn btn-primary btn-sm">📹 Upload Video</button>
+        </div>
+        <div class="card" style="max-width:600px">
+          <div class="form-group"><label class="form-label">Tutorial Title</label><input type="text" class="form-input" placeholder="Tutorial title..."></div>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Level</label><select class="form-select"><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select></div>
+            <div class="form-group"><label class="form-label">Duration</label><input type="text" class="form-input" placeholder="e.g. 15:30"></div>
+          </div>
+          <div class="form-group"><label class="form-label">Video Upload</label><div class="upload-zone"><div class="upload-icon">🎬</div><div class="upload-text">Upload tutorial video</div><label class="upload-btn-label">Select Video</label></div></div>
+          <button class="btn btn-primary" onclick="toast('Tutorial uploaded!','success')">📤 Upload Tutorial</button>
+        </div>
+      </div>
+      <div id="admin-tab-payments" style="display:none">
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px;margin-bottom:24px">PENDING LUMICASH PAYMENTS</h3>
+        <p style="color:var(--text-secondary);margin-bottom:16px;font-size:0.9rem">Review and confirm manual Lumicash payments from clients.</p>
+        <div class="card"><div style="text-align:center;padding:40px;color:var(--text-muted)">No pending payment confirmations.</div></div>
+      </div>
+      <div id="admin-tab-settings" style="display:none">
+        <h3 style="font-family:'Orbitron',monospace;font-size:0.95rem;color:var(--text-primary);letter-spacing:1px;margin-bottom:24px">SYSTEM SETTINGS</h3>
+        <div class="card" style="max-width:600px">
+          <div class="form-group"><label class="form-label">Binance Wallet Address (BEP-20)</label><input type="text" class="form-input" placeholder="0x..."><div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">Used for automatic USDT payment verification</div></div>
+          <div class="form-group"><label class="form-label">Lumicash Number</label><input type="text" class="form-input" value="68189000"></div>
+          <div class="form-group"><label class="form-label">WhatsApp Support Number</label><input type="text" class="form-input" value="+257 68189000"></div>
+          <div class="form-group"><label class="form-label">Admin Email</label><input type="email" class="form-input" value="gsmeducate@gmail.com"></div>
+          <div class="form-group"><label class="form-label">ADNYLOCKER API Endpoint</label><input type="text" class="form-input" placeholder="https://api.adnylocker.com/..."><div style="font-size:0.75rem;color:var(--text-muted);margin-top:4px">⚠ Commission hidden from clients and ADNYLOCKER. API called only after client payment confirmed.</div></div>
+          <div class="form-group"><label class="form-label">ADNYLOCKER API Key</label><input type="password" class="form-input" placeholder="Your API key (encrypted)"></div>
+          <button class="btn btn-primary" onclick="toast('Settings saved!','success')">💾 Save Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     INVOICE PAGE
+=========================== -->
+<div class="page" id="page-invoice">
+  <div style="padding-top:90px" class="container">
+    <div class="invoice-box">
+      <div class="invoice-header">
+        <div>
+          <div class="invoice-title">ORDER INVOICE</div>
+          <div class="invoice-id" id="invoiceId">#GSM-00001</div>
+        </div>
+        <div class="invoice-tech">
+          <strong id="techName">GSMEDUCATE</strong>
+          <span>Technician Online ✅</span>
+        </div>
+      </div>
+      <div class="invoice-row"><span class="invoice-label">Service</span><span class="invoice-value" id="invoiceService">—</span></div>
+      <div class="invoice-row"><span class="invoice-label">Order Date</span><span class="invoice-value" id="invoiceDate">—</span></div>
+      <div class="invoice-row"><span class="invoice-label">Payment Due By</span><span class="invoice-value" id="invoiceDue">—</span></div>
+      <div class="invoice-row"><span class="invoice-label">Quantity</span><span class="invoice-value">1</span></div>
+      <div class="invoice-row"><span class="invoice-label">Subtotal</span><span class="invoice-value" id="invoiceSubtotal">—</span></div>
+      <div class="invoice-row"><span class="invoice-label">Shipping Fee</span><span class="invoice-value">$0.00</span></div>
+      <div class="invoice-row"><span class="invoice-label">Credit Used</span><span class="invoice-value">$0.00</span></div>
+      <div class="invoice-total">
+        <span class="invoice-total-label">TOTAL</span>
+        <span class="invoice-total-value" id="invoiceTotal">$0.00</span>
+      </div>
+      <div class="usdt-auto-add">
+        <span class="usdt-label">💳 USDT Auto Add</span>
+        <button class="btn btn-primary btn-lg" onclick="openModal('paymentModal')">Pay Now →</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="history.back()">← Go Back</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==========================================
+     MODALS
+========================================== -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">GSMEDUCATE PORTAL</div>
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="modal-tab active" id="loginTab" onclick="openAuthTab('login')">Login</button>
+        <button class="modal-tab" id="registerTab" onclick="openAuthTab('register')">Register</button>
+      </div>
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Gmail Address</label>
+          <input type="email" class="form-input" id="loginEmail" placeholder="your@gmail.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="Your password">
+        </div>
+        <div id="otpSection" style="display:none">
+          <div style="text-align:center;margin-bottom:12px;color:var(--text-secondary);font-size:0.9rem">Enter the OTP sent to your email</div>
+          <div class="otp-row">
+            <input type="text" maxlength="1" class="otp-input" id="otp1" oninput="otpNext(this,'otp2')">
+            <input type="text" maxlength="1" class="otp-input" id="otp2" oninput="otpNext(this,'otp3')">
+            <input type="text" maxlength="1" class="otp-input" id="otp3" oninput="otpNext(this,'otp4')">
+            <input type="text" maxlength="1" class="otp-input" id="otp4" oninput="otpNext(this,'otp5')">
+            <input type="text" maxlength="1" class="otp-input" id="otp5" oninput="otpNext(this,null)">
+          </div>
+          <div class="otp-timer">OTP expires in: <span id="otpTimer">60</span>s</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:20px" id="loginBtn" onclick="handleLogin()">Login</button>
+        <div style="text-align:center;margin-top:12px;font-size:0.8rem;color:var(--text-muted)">
+          Forgot your password? <a href="mailto:gsmeducate@gmail.com" style="color:var(--accent-green)">Contact support</a>
+        </div>
+      </div>
+      <!-- REGISTER FORM -->
+      <div class="auth-form" id="registerForm">
+        <!-- Step 1: Registration fields -->
+        <div id="registerFormFields">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="regName" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" class="form-input" id="regPhone" placeholder="+257 ...">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gmail Address</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="your@gmail.com">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-input" id="regPassword" placeholder="Min 8 characters">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Country</label>
+            <select class="form-select" id="regCountry">
+              <option>Burundi</option><option>Kenya</option><option>Tanzania</option>
+              <option>Rwanda</option><option>Uganda</option><option>DRC</option><option>Other</option>
+            </select>
+          </div>
+          <div style="text-align:center;margin-top:12px;font-size:0.8rem;color:var(--text-muted)">
+            By registering, you agree to our Terms of Service
+          </div>
+        </div>
+        <!-- Step 2: OTP verification (shown after form submit) -->
+        <div id="regOtpSection" style="display:none">
+          <div style="text-align:center;margin-bottom:8px;color:var(--accent-green);font-size:0.95rem;font-weight:700;font-family:'Orbitron',monospace">EMAIL VERIFICATION</div>
+          <div style="text-align:center;margin-bottom:16px;color:var(--text-secondary);font-size:0.88rem">An OTP has been sent to your email address.<br>Enter it below to complete your registration.</div>
+          <div class="otp-row">
+            <input type="text" maxlength="1" class="otp-input" id="regOtp1" oninput="otpNext(this,'regOtp2')">
+            <input type="text" maxlength="1" class="otp-input" id="regOtp2" oninput="otpNext(this,'regOtp3')">
+            <input type="text" maxlength="1" class="otp-input" id="regOtp3" oninput="otpNext(this,'regOtp4')">
+            <input type="text" maxlength="1" class="otp-input" id="regOtp4" oninput="otpNext(this,'regOtp5')">
+            <input type="text" maxlength="1" class="otp-input" id="regOtp5" oninput="otpNext(this,null)">
+          </div>
+          <div class="otp-timer">OTP expires in: <span id="regOtpTimer">60</span>s</div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:16px" id="registerBtn" onclick="handleRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal payment-modal" style="max-width:580px">
+    <div class="modal-header">
+      <div class="modal-title">💳 SECURE PAYMENT</div>
+      <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="payment-steps">
+        <div class="payment-step">
+          <div class="step-circle active" id="pstep1">1</div>
+          <div class="step-label">Method</div>
+        </div>
+        <div class="payment-step">
+          <div class="step-circle" id="pstep2">2</div>
+          <div class="step-label">Network</div>
+        </div>
+        <div class="payment-step">
+          <div class="step-circle" id="pstep3">3</div>
+          <div class="step-label">Notice</div>
+        </div>
+        <div class="payment-step">
+          <div class="step-circle" id="pstep4">4</div>
+          <div class="step-label">Pay</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Method -->
+      <div id="payStep1">
+        <h4 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--text-secondary);letter-spacing:1px;margin-bottom:16px">SELECT PAYMENT METHOD</h4>
+        <div class="pay-method-grid">
+          <div class="pay-method" onclick="selectPayMethod('binance',this)">
+            <span class="pay-method-icon">🔶</span>
+            <div class="pay-method-name">Binance</div>
+            <div class="pay-method-sub">BEP-20 · Auto verify</div>
+          </div>
+          <div class="pay-method" onclick="selectPayMethod('lumicash',this)">
+            <span class="pay-method-icon">📱</span>
+            <div class="pay-method-name">Lumicash</div>
+            <div class="pay-method-sub">FBU · Manual confirm</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="payNextStep(2)">Next →</button>
+      </div>
+
+      <!-- STEP 2: Network/Token -->
+      <div id="payStep2" style="display:none">
+        <div id="binanceStep2">
+          <h4 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--text-secondary);letter-spacing:1px;margin-bottom:16px">SELECT NETWORK</h4>
+          <div class="pay-method-grid">
+            <div class="pay-method selected" onclick="selectNet(this)">
+              <span class="pay-method-icon">🔶</span>
+              <div class="pay-method-name">Binance</div>
+              <div class="pay-method-sub">BEP-20</div>
+            </div>
+          </div>
+          <h4 style="font-family:'Orbitron',monospace;font-size:0.85rem;color:var(--text-secondary);letter-spacing:1px;margin:16px 0">SELECT TOKEN</h4>
+          <div class="pay-method selected" style="display:flex;gap:12px;align-items:center;padding:16px;cursor:default">
+            <span style="font-size:1.5rem">💵</span>
+            <div><div class="pay-method-name">USDT</div><div class="pay-method-sub">Tether USDT</div></div>
+          </div>
+        </div>
+        <div id="lumicashStep2" style="display:none">
+          <div class="lumicash-info">
+            <div class="lumicash-number">68189000</div>
+            <div class="lumicash-label">GSMEDUCATE Lumicash Account</div>
+          </div>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px">Pay to the number above, then upload your payment screenshot below.</p>
+          <div class="upload-zone">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Upload screenshot of your payment</div>
+            <label class="upload-btn-label">Choose Photo</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button class="btn btn-outline" style="flex:1" onclick="payNextStep(1)">← Back</button>
+          <button class="btn btn-primary" style="flex:2" onclick="payNextStep(3)">Next →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Important Notice -->
+      <div id="payStep3" style="display:none">
+        <div class="important-notice">
+          <div class="notice-title">⚠️ IMPORTANT NOTICE — READ CAREFULLY</div>
+          <div class="notice-list">
+            <div class="notice-item">Pay the exact amount shown</div>
+            <div class="notice-item">Send only USDT (Tether USDT) using Binance (BEP-20) network</div>
+            <div class="notice-item">Do NOT use any other network</div>
+            <div class="notice-item">Do NOT send from an exchange (Binance, OKX) — use a personal wallet only</div>
+            <div class="notice-item">Do NOT send any other token apart from USDT</div>
+            <div class="notice-item">Do NOT send more or less than the required amount</div>
+            <div class="notice-item">Do NOT reuse this address for another order</div>
+          </div>
+        </div>
+        <div class="notice-danger">🔴 Sending funds incorrectly may result in permanent loss. Recovery is NOT guaranteed.</div>
+        <div class="confirm-check-row">
+          <input type="checkbox" id="acceptNotice" onchange="document.getElementById('payNoticeBtn').disabled=!this.checked">
+          <label for="acceptNotice">I understand & accept the above terms</label>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button class="btn btn-outline" style="flex:1" onclick="payNextStep(2)">← Back</button>
+          <button class="btn btn-primary" style="flex:2" id="payNoticeBtn" disabled onclick="payNextStep(4)">Proceed to Payment →</button>
+        </div>
+      </div>
+
+      <!-- STEP 4: QR Code / Pay -->
+      <div id="payStep4" style="display:none">
+        <div class="qr-wrap">
+          <div class="qr-code"><div class="qr-code-pattern"></div></div>
+          <div class="qr-labels">
+            <div class="qr-label-main">TETHER USDT ONLY</div>
+            <div class="qr-label-sub">BINANCE (BEP-20)</div>
+          </div>
+          <div class="copy-address" onclick="copyAddress()">
+            <span class="copy-addr-text" id="walletAddress">0x1234567890abcdef1234567890abcdef12345678</span>
+            <span class="copy-btn-icon">📋</span>
+          </div>
+          <div class="waiting-indicator">
+            <div class="waiting-dot"></div>
+            Waiting for payment...
+          </div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);text-align:center">
+          Payment verified automatically via Binance API after confirmation.<br>
+          You will be redirected automatically when payment is received.
+        </p>
+        <button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="simulatePaymentSuccess()">✅ Simulate Payment (Demo)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD FUNDS MODAL -->
+<div class="modal-overlay" id="addFundsModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">➕ ADD FUNDS</div>
+      <button class="modal-close" onclick="closeModal('addFundsModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="margin-bottom:20px">
+        <div class="balance-label" style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px">Current Balance</div>
+        <div style="font-family:'Orbitron',monospace;font-size:2rem;font-weight:700;color:var(--accent-green)" id="addFundsBalance">$0.00</div>
+        <div style="font-size:0.7rem;color:var(--text-muted)">⏱ 1–10min delivery · 5min average</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Amount (USDT)</label>
+        <input type="number" class="form-input" placeholder="e.g. 10.00" min="1">
+      </div>
+      <div class="freq-toggle-wrap">
+        <div class="toggle-switch" id="fundsToggle" onclick="toggleFreq('fundsToggle','fundsOrderBtn')"><div class="toggle-knob"></div></div>
+        <span class="toggle-label">Do you want to use frequently?</span>
+      </div>
+      <button class="btn btn-primary" id="fundsOrderBtn" style="width:100%;margin-top:16px;display:none" onclick="closeModal('addFundsModal');openModal('paymentModal')">Place an Order →</button>
+      <button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="closeModal('addFundsModal');openModal('paymentModal')">Continue to Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW TOPIC MODAL -->
+<div class="modal-overlay" id="newTopicModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <div class="modal-title">📝 NEW TOPIC</div>
+      <button class="modal-close" onclick="closeModal('newTopicModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Topic Title</label>
+        <input type="text" class="form-input" placeholder="Enter your topic title...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-select">
+          <option>Software Solutions</option>
+          <option>Hardware Repair</option>
+          <option>Unlock & FRP</option>
+          <option>Tips & Tricks</option>
+          <option>Help & Support</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Content</label>
+        <textarea class="form-textarea" placeholder="Describe your topic in detail..." style="height:160px"></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%" onclick="submitTopic()">📤 Submit for Approval</button>
+      <div style="text-align:center;margin-top:12px;font-size:0.8rem;color:var(--text-muted)">Your topic will be reviewed by admin before publishing</div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL (Admin) -->
+<div class="modal-overlay" id="addProductModal">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title">➕ ADD PRODUCT</div>
+      <button class="modal-close" onclick="closeModal('addProductModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Product Name</label><input type="text" class="form-input" placeholder="e.g. Chimera Tool Pro Dongle"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Price (USDT)</label><input type="number" class="form-input" placeholder="0.00"></div>
+        <div class="form-group"><label class="form-label">Category</label><select class="form-select"><option>Boxes & Dongles</option><option>Cables</option><option>Connectors</option><option>UV Green</option><option>Soldering Paste</option><option>Soldering Irons</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" placeholder="Product description..."></textarea></div>
+      <div class="form-group"><label class="form-label">Product Photo</label><div class="upload-zone"><div class="upload-icon">🖼️</div><div class="upload-text">Upload product image</div><label class="upload-btn-label">Choose Image</label></div></div>
+      <button class="btn btn-primary" style="width:100%" onclick="addProductDemo()">💾 Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     FOOTER
+============================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo footer-brand" style="margin-bottom:16px">
+          <div style="width:44px;height:44px;border-radius:10px;border:2px solid var(--accent-green);display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:var(--glow-green)">📱</div>
+          <div>
+            <div class="logo-text">GSM<span>EDUCATE</span></div>
+            <div class="logo-sub">All About Technology</div>
+          </div>
+        </div>
+        <p class="footer-desc">Your all-in-one GSM platform for mobile repair professionals. Fast, secure, and affordable services worldwide.</p>
+        <div class="footer-socials">
+          <a class="footer-social" href="https://www.facebook.com/profile.php?id=100082908953413" target="_blank">📘</a>
+          <a class="footer-social" href="https://vm.tiktok.com/ZS98oe5Bvf8Fe-BhCZh/" target="_blank">🎵</a>
+          <a class="footer-social" href="https://x.com/gsmeducate84405" target="_blank">🐦</a>
+          <a class="footer-social" href="https://www.instagram.com/gsmeducate" target="_blank">📸</a>
+          <a class="footer-social" href="https://wa.me/25768189000" target="_blank">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a class="footer-link" onclick="showPage('solutions')">MDM Solutions</a>
+        <a class="footer-link" onclick="showPage('credits')">Credits Refill</a>
+        <a class="footer-link" onclick="showPage('activation')">Tool Activation</a>
+        <a class="footer-link" onclick="showPage('remote')">Remote Services</a>
+        <a class="footer-link" onclick="showPage('rental')">Tool Rental</a>
+        <a class="footer-link" onclick="showPage('superedit')">Super Editing</a>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a class="footer-link" onclick="showPage('shop','boxes')">Boxes & Dongles</a>
+        <a class="footer-link" onclick="showPage('shop','cables')">Cables</a>
+        <a class="footer-link" onclick="showPage('shop','connectors')">Connectors</a>
+        <a class="footer-link" onclick="showPage('shop','tools')">Soldering Tools</a>
+        <a class="footer-link" onclick="showPage('tutorials')">Tutorials</a>
+        <a class="footer-link" onclick="showPage('forum')">Forum</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a class="footer-link">gsmeducate.com</a>
+        <a class="footer-link">gsmeducate@gmail.com</a>
+        <a class="footer-link">+257 68189000</a>
+
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 <span>GSMEDUCATE</span>. All rights reserved. Designed for professionals.</div>
+
+    </div>
+  </div>
+</footer>
+
+<!-- ==============================
+     JAVASCRIPT
+============================== -->
+<script>
+// =================== STATE ===================
+const STATE = {
+  lang: 'en',
+  isLoggedIn: false,
+  isAdmin: false,
+  user: null,
+  balance: 0,
+  selectedPayMethod: 'binance',
+  payStep: 1,
+  currentService: '',
+  freqToggled: false,
+  products: [],
+  otpTimerInterval: null,
+};
+
+// =================== PRODUCTS DATA ===================
+const PRODUCTS = [
+  {id:1,name:'Chimera Tool Pro Dongle',cat:'Boxes & Dongles',price:'45.00',tag:'HOT',img:'chimera_1',desc:'Professional flashing & unlocking dongle'},
+  {id:2,name:'Chimera Tool Pro Activation',cat:'Boxes & Dongles',price:'30.00',tag:'NEW',img:'chimera',desc:'1-year activation for Chimera Tool'},
+  {id:3,name:'UMT Pro Box',cat:'Boxes & Dongles',price:'55.00',tag:'',img:'UMT',desc:'Ultimate Multi Tool Pro for qualcomm'},
+  {id:4,name:'UMT Dongle',cat:'Boxes & Dongles',price:'40.00',tag:'',img:'UMT_1',desc:'UMT compact dongle edition'},
+  {id:5,name:'CM2 / Infinity Dongle',cat:'Boxes & Dongles',price:'35.00',tag:'',img:'cm2_a',desc:'Infinity CM2 for MTK & SPD devices'},
+  {id:6,name:'CM2 Box Full Set',cat:'Boxes & Dongles',price:'48.00',tag:'',img:'cm2',desc:'Full CM2 kit with all accessories'},
+  {id:7,name:'Easy-JTAG Plus Box',cat:'Boxes & Dongles',price:'120.00',tag:'PRO',img:'easy_jtag',desc:'Full set with EMMC socket'},
+  {id:8,name:'Octoplus Pro Box',cat:'Boxes & Dongles',price:'95.00',tag:'',img:'octoplus_box',desc:'Activated — Samsung, LG, eMMC/JTAG'},
+  {id:9,name:'F64 Box Full Kit',cat:'Boxes & Dongles',price:'80.00',tag:'NEW',img:'f64_box',desc:'F64 with EMMC socket and accessories'},
+  {id:10,name:'Pandora Box',cat:'Boxes & Dongles',price:'75.00',tag:'',img:'Pandora_photo',desc:'Pandora professional GSM box'},
+  {id:11,name:'Unlock Tool License',cat:'Boxes & Dongles',price:'25.00',tag:'',img:'unlock_tool',desc:'Unlock Tool software activation'},
+  {id:12,name:'Octoplus Standard',cat:'Boxes & Dongles',price:'70.00',tag:'',img:'octoplus_box_1',desc:'Octoplus standard edition'},
+];
+
+const SOLUTIONS = [
+  {id:1,name:'Samsung MDM Unlock',brands:'All Samsung models',price:'3.50',desc:'Fast MDM removal for all Samsung devices. Any Android version.'},
+  {id:2,name:'Huawei MDM Unlock',brands:'P & Mate Series',price:'4.00',desc:'Huawei MDM and account bypass service.'},
+  {id:3,name:'OPPO / Vivo MDM',brands:'All OPPO & Vivo',price:'3.00',desc:'OPPO & Vivo MDM profile removal.'},
+  {id:4,name:'iPhone MDM Remove',brands:'iOS 14+',price:'5.00',desc:'iPhone MDM bypass without data loss.'},
+  {id:5,name:'Xiaomi MDM Unlock',brands:'All MIUI versions',price:'2.50',desc:'Xiaomi/Redmi MDM and Mi Account removal.'},
+  {id:6,name:'Tecno MDM Remove',brands:'All Tecno models',price:'2.00',desc:'Tecno Android MDM profile removal.'},
+];
+
+const CREDITS_TOOLS = [
+  {id:1,name:'Chimera Tool',img:'chimera',amounts:['5 credits','10 credits','25 credits','50 credits']},
+  {id:2,name:'UMT Pro',img:'UMT',amounts:['10 credits','25 credits','50 credits','100 credits']},
+  {id:3,name:'Octoplus',img:'octoplus_box',amounts:['5 credits','10 credits','20 credits','50 credits']},
+  {id:4,name:'Easy JTAG',img:'easy_jtag',amounts:['10 credits','30 credits','60 credits']},
+  {id:5,name:'CM2 / Infinity',img:'cm2_a',amounts:['5 credits','15 credits','30 credits']},
+  {id:6,name:'Pandora',img:'Pandora_photo',amounts:['5 credits','10 credits','25 credits']},
+  {id:7,name:'UnlockTool',img:'unlock_tool',amounts:['1 month','3 months','6 months','1 year']},
+  {id:8,name:'F64 Box',img:'f64_box',amounts:['10 credits','20 credits','50 credits']},
+];
+
+const RENT_TOOLS = [
+  {id:1,name:'Easy-JTAG Plus',img:'easy_jtag',periods:{h6:'$8',daily:'$12',weekly:'$50',monthly:'$150'}},
+  {id:2,name:'Octoplus Pro',img:'octoplus_box',periods:{h6:'$6',daily:'$10',weekly:'$40',monthly:'$120'}},
+  {id:3,name:'UMT Pro Box',img:'UMT',periods:{h6:'$5',daily:'$8',weekly:'$30',monthly:'$90'}},
+  {id:4,name:'Pandora Box',img:'Pandora_photo',periods:{h6:'$7',daily:'$11',weekly:'$45',monthly:'$130'}},
+];
+
+const TUTORIALS = [
+  {id:1,title:'Samsung FRP Bypass 2024 – All Models',level:'beginner',dur:'12:30',views:1240},
+  {id:2,title:'Using UMT Pro for IMEI Repair',level:'intermediate',dur:'18:45',views:870},
+  {id:3,title:'eMMC Direct Read/Write with Easy JTAG',level:'advanced',dur:'32:00',views:590},
+  {id:4,title:'ISP Pinout Secrets for Dead Phones',level:'expert',dur:'45:20',views:320},
+  {id:5,title:'MDM Profile Removal — Complete Guide',level:'beginner',dur:'9:15',views:2100},
+  {id:6,title:'Qualcomm EDL Mode Flashing',level:'advanced',dur:'25:00',views:760},
+];
+
+const FORUM_TOPICS = [
+  {id:1,title:'How to bypass Samsung A54 FRP without PC?',cat:'Unlock & FRP',replies:24,views:340,icon:'🔓',pending:false},
+  {id:2,title:'CM2 dongle not recognized on Windows 11',cat:'Hardware Repair',replies:11,views:180,icon:'🔧',pending:false},
+  {id:3,title:'Best flux paste for BGA rework?',cat:'Hardware Repair',replies:38,views:520,icon:'⚡',pending:false},
+  {id:4,title:'Tecno Spark 20 Super Edit Guide',cat:'Software Solutions',replies:5,views:90,icon:'📱',pending:true},
+  {id:5,title:'UMT Pro credits not reflecting after payment',cat:'Help & Support',replies:3,views:65,icon:'❓',pending:false},
+];
+
+const AD_SLIDES = [
+  {img:'publicity_photo',badge:'ALL-IN-ONE GSM PLATFORM',title:'GSMEDUCATE',sub:'MDM Unlock · Credits Refill · Remote Repair · Tools & Training',cta:'Explore Services'},
+  {img:'chimera',badge:'FEATURED TOOL',title:'Chimera Tool Pro',sub:'Professional flashing & unlocking — 1 year activation available',cta:'Order Now'},
+  {img:'UMT',badge:'BEST SELLER',title:'UMT Pro Box',sub:'Ultimate Multi Tool for all Qualcomm & MTK devices',cta:'Buy Now'},
+  {img:'easy_jtag',badge:'NEW ARRIVAL',title:'Easy-JTAG Plus',sub:'Full set with EMMC socket — complete hardware solution',cta:'Order Now'},
+  {img:'Pandora_photo',badge:'PREMIUM',title:'Pandora Box',sub:'Professional GSM tool with wide device support',cta:'Shop Now'},
+];
+
+let adCurrentSlide = 0;
+let adInterval = null;
+
+// =================== INIT ===================
+window.addEventListener('DOMContentLoaded', () => {
+  // Try to load logo
+  const logoImg = document.getElementById('logoImg');
+  logoImg.src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="%23071525"/><text x="22" y="30" font-size="22" text-anchor="middle" fill="%2300e676">G</text></svg>';
+
+  renderSlider();
+  renderShop();
+  renderSolutions();
+  renderCredits();
+  renderRental();
+  renderTutorials();
+  renderForum();
+  renderAds();
+  renderAdminProductsTable();
+  initScrollAnimations();
+  if(adInterval) clearInterval(adInterval);
+  adInterval = setInterval(()=>adNav(1), 4000);
+});
+
+// =================== PAGE ROUTING ===================
+function showPage(page, sub) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if(el) {
+    el.classList.add('active');
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.querySelectorAll('.mobile-nav').forEach(n=>n.classList.remove('open'));
+  // Show/hide admin controls
+  if(STATE.isAdmin) {
+    document.querySelectorAll('[id$="AdminBtn"]').forEach(b=>b.style.display='inline-flex');
+  }
+}
+
+// =================== RENDER SLIDER ===================
+function renderSlider() {
+  const track = document.getElementById('sliderTrack');
+  if(!track) return;
+  const allSlides = [...PRODUCTS, ...PRODUCTS]; // duplicate for infinite
+  track.innerHTML = allSlides.map(p => `
+    <div class="slide-card" onclick="showPage('shop')">
+      <div class="slide-badge">${p.tag || 'Available'}</div>
+      <div class="slide-img" style="display:flex;align-items:center;justify-content:center;height:180px;background:rgba(255,255,255,0.02);padding:16px">
+        <div style="font-size:3rem;text-align:center">${getProductEmoji(p.cat)}</div>
+      </div>
+      <div class="slide-info">
+        <div class="slide-name">${p.name}</div>
+        <div class="slide-price">$${p.price} USDT</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function getProductEmoji(cat) {
+  const map = {'Boxes & Dongles':'📦','Cables':'🔌','Connectors':'🔧','UV Green':'💚','Soldering Paste':'🔵','Soldering Irons':'⚡'};
+  return map[cat] || '📦';
+}
+
+// =================== RENDER SHOP ===================
+function renderShop() {
+  const grid = document.getElementById('shopProducts');
+  if(!grid) return;
+  grid.innerHTML = PRODUCTS.map(p => `
+    <div class="product-card">
+      ${p.tag ? `<div class="product-tag">${p.tag}</div>` : ''}
+      <div class="product-img-wrap">
+        <div style="font-size:4rem;text-align:center">${getProductEmoji(p.cat)}</div>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price"><span class="currency">$</span>${p.price}</div>
+          <button class="btn btn-primary btn-sm" onclick="buyProduct('${p.name}','${p.price}')">Buy</button>
+        </div>
+        ${STATE.isAdmin ? `
+          <div style="display:flex;gap:6px;margin-top:10px">
+            <button class="btn btn-outline btn-sm" style="flex:1" onclick="editProduct(${p.id})">✏️ Edit</button>
+            <button class="btn btn-sm" style="flex:1;background:rgba(229,57,53,0.1);color:#ef5350;border:1px solid rgba(229,57,53,0.3)" onclick="deleteProduct(${p.id})">🗑 Delete</button>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function buyProduct(name, price) {
+  if(!STATE.isLoggedIn) { openModal('authModal'); return; }
+  STATE.currentService = name;
+  goToInvoice(name, parseFloat(price));
+}
+
+// =================== RENDER SOLUTIONS ===================
+function renderSolutions() {
+  const grid = document.getElementById('solutionGrid');
+  if(!grid) return;
+  grid.innerHTML = SOLUTIONS.map(s => `
+    <div class="solution-card">
+      <div class="solution-lock-icon">🔒</div>
+      <div class="solution-title">${s.name}</div>
+      <div style="font-size:0.75rem;color:var(--accent-gold);margin-bottom:6px">Supports: ${s.brands}</div>
+      <div class="solution-desc">${s.desc}</div>
+      <div class="solution-price-row">
+        <div class="solution-price">$${s.price}</div>
+        ${STATE.isAdmin
+          ? `<div style="display:flex;gap:6px">
+               <button class="btn btn-outline btn-sm" onclick="toast('Edit solution...','info')">✏️</button>
+             </div>`
+          : `<button class="btn btn-primary btn-sm" onclick="orderSolution('${s.name}','${s.price}')">Order</button>`}
+      </div>
+    </div>
+  `).join('');
+}
+
+function orderSolution(name, price) {
+  if(!STATE.isLoggedIn) { openModal('authModal'); return; }
+  goToInvoice(name, parseFloat(price));
+}
+
+// =================== RENDER CREDITS ===================
+function renderCredits() {
+  const grid = document.getElementById('creditsGrid');
+  if(!grid) return;
+  grid.innerHTML = CREDITS_TOOLS.map(t => `
+    <div class="credit-tool-card">
+      <div class="credit-tool-img"><div style="font-size:3rem">📦</div></div>
+      <div class="credit-tool-name">${t.name}</div>
+      <div class="credit-tool-sub">Credits Refill</div>
+      <div class="credit-amount-row">
+        ${t.amounts.map(a=>`<div class="credit-chip" onclick="orderCredit('${t.name}','${a}',this)">${a}</div>`).join('')}
+      </div>
+      ${STATE.isAdmin ? `<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-outline btn-sm" onclick="toast('Edit credit tool...','info')">✏️ Edit Prices</button></div>` : ''}
+    </div>
+  `).join('');
+}
+
+function orderCredit(tool, amount, el) {
+  if(!STATE.isLoggedIn) { openModal('authModal'); return; }
+  document.querySelectorAll('.credit-chip').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  goToInvoice(`${tool} - ${amount}`, 5.00);
+}
+
+// =================== RENDER RENTAL ===================
+function renderRental() {
+  const grid = document.getElementById('rentGrid');
+  if(!grid) return;
+  grid.innerHTML = RENT_TOOLS.map(t => `
+    <div class="rent-card">
+      <div class="rent-img"><div style="font-size:3.5rem;text-align:center">📦</div></div>
+      <div class="rent-body">
+        <div class="rent-title">${t.name}</div>
+        <div class="rent-periods">
+          <div class="rent-period" onclick="selectRentPeriod(this,'${t.id}','6h')">
+            <div class="rent-period-name">6 Hours</div>
+            <div class="rent-period-price">${t.periods.h6}</div>
+          </div>
+          <div class="rent-period" onclick="selectRentPeriod(this,'${t.id}','daily')">
+            <div class="rent-period-name">Daily</div>
+            <div class="rent-period-price">${t.periods.daily}</div>
+          </div>
+          <div class="rent-period" onclick="selectRentPeriod(this,'${t.id}','weekly')">
+            <div class="rent-period-name">Weekly</div>
+            <div class="rent-period-price">${t.periods.weekly}</div>
+          </div>
+          <div class="rent-period" onclick="selectRentPeriod(this,'${t.id}','monthly')">
+            <div class="rent-period-name">Monthly</div>
+            <div class="rent-period-price">${t.periods.monthly}</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="rentTool('${t.name}')">Rent Now →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectRentPeriod(el, toolId, period) {
+  el.closest('.rent-periods').querySelectorAll('.rent-period').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function rentTool(name) {
+  if(!STATE.isLoggedIn) { openModal('authModal'); return; }
+  goToInvoice(`Rent: ${name}`, 10.00);
+}
+
+// =================== RENDER TUTORIALS ===================
+function renderTutorials() {
+  const grid = document.getElementById('tutorialsGrid');
+  if(!grid) return;
+  grid.innerHTML = TUTORIALS.map(t => `
+    <div class="tutorial-card" data-level="${t.level}">
+      <div class="tutorial-thumb">
+        <div class="play-btn">▶</div>
+        <div class="tutorial-level level-${t.level}">${t.level}</div>
+      </div>
+      <div class="tutorial-info">
+        <div class="tutorial-title">${t.title}</div>
+        <div class="tutorial-meta">
+          <span>⏱ ${t.dur}</span>
+          <span>👁 ${t.views.toLocaleString()} views</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Filter buttons
+  document.querySelectorAll('.level-filter').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.level-filter').forEach(b=>b.classList.remove('active-filter'));
+      this.classList.add('active-filter');
+      const filter = this.dataset.filter;
+      document.querySelectorAll('.tutorial-card').forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.level === filter) ? '' : 'none';
+      });
+    });
+  });
+}
+
+// =================== RENDER FORUM ===================
+function renderForum() {
+  const container = document.getElementById('forumTopics');
+  if(!container) return;
+  container.innerHTML = FORUM_TOPICS.filter(t => !t.pending || STATE.isAdmin).map(t => `
+    <div class="forum-topic">
+      <div class="topic-icon">${t.icon}</div>
+      <div>
+        <div class="topic-title">
+          ${t.title}
+          ${t.pending ? '<span class="pending-badge">⏳ Pending Approval</span>' : ''}
+        </div>
+        <div class="topic-meta">📂 ${t.cat} · 💬 ${t.replies} replies · 👁 ${t.views} views</div>
+        ${STATE.isAdmin && t.pending ? `
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn btn-primary btn-sm" onclick="approveTopic(${t.id})">✅ Approve</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectTopic(${t.id})">❌ Reject</button>
+          </div>
+        ` : ''}
+      </div>
+      <div class="topic-stats">
+        <strong>${t.replies}</strong>
+        Replies
+      </div>
+    </div>
+  `).join('');
+}
+
+// =================== RENDER ADS ===================
+function renderAds() {
+  const banner = document.getElementById('adBanner');
+  const dots = document.getElementById('adDots');
+  if(!banner || !dots) return;
+
+  // Remove existing slides
+  banner.querySelectorAll('.ad-slide').forEach(s=>s.remove());
+
+  AD_SLIDES.forEach((slide, i) => {
+    const el = document.createElement('div');
+    el.className = 'ad-slide' + (i===0?' active-ad':'');
+    el.innerHTML = `
+      <div style="font-size:5rem;filter:drop-shadow(0 0 20px rgba(0,230,118,0.3));animation:adFloat 3s ease-in-out ${i*0.5}s infinite">${getAdEmoji(i)}</div>
+      <div class="ad-content">
+        <span class="ad-badge">${slide.badge}</span>
+        <div class="ad-title">${slide.title}</div>
+        <div class="ad-sub">${slide.sub}</div>
+        <button class="btn btn-primary btn-sm" onclick="showPage('services')">${slide.cta} →</button>
+      </div>
+    `;
+    banner.insertBefore(el, banner.querySelector('.ad-nav-btn'));
+  });
+
+  dots.innerHTML = AD_SLIDES.map((_, i) =>
+    `<button class="ad-dot ${i===0?'active':''}" onclick="adGoTo(${i})"></button>`
+  ).join('');
+}
+
+function getAdEmoji(i) {
+  return ['📱','🔑','📦','🔧','🗃️'][i] || '📦';
+}
+
+function adNav(dir) {
+  adGoTo((adCurrentSlide + dir + AD_SLIDES.length) % AD_SLIDES.length);
+}
+
+function adGoTo(idx) {
+  const slides = document.querySelectorAll('.ad-slide');
+  const dots = document.querySelectorAll('.ad-dot');
+  slides.forEach(s=>s.classList.remove('active-ad'));
+  dots.forEach(d=>d.classList.remove('active'));
+  if(slides[idx]) slides[idx].classList.add('active-ad');
+  if(dots[idx]) dots[idx].classList.add('active');
+  adCurrentSlide = idx;
+}
+
+// =================== RENDER ADMIN TABLE ===================
+function renderAdminProductsTable() {
+  const tbody = document.getElementById('adminProductsTable');
+  if(!tbody) return;
+  tbody.innerHTML = PRODUCTS.map(p => `
+    <tr>
+      <td><div style="font-size:2rem;text-align:center">${getProductEmoji(p.cat)}</div></td>
+      <td>${p.name}</td>
+      <td><span class="badge badge-green">${p.cat}</span></td>
+      <td><strong style="color:var(--accent-green);font-family:'Orbitron',monospace">$${p.price}</strong></td>
+      <td><span class="badge badge-gold">In Stock</span></td>
+      <td>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-outline btn-sm" onclick="editProduct(${p.id})">✏️</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// =================== AUTH ===================
+// ── CLIENT LOGIN ONLY ────────────────────────────────────────
+// Admin login is at a separate private URL — not accessible here.
+async function handleLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pw = document.getElementById('loginPassword').value;
+  if(!email || !pw) { toast('Please fill in all fields','error'); return; }
+
+  const btn = document.getElementById('loginBtn');
+  btn.textContent = 'Please wait...';
+  btn.disabled = true;
+
+  try {
+    const data = await GsmAuth.loginSendOtp(email, pw);
+
+    if(data.isAdmin) {
+      // Admin accidentally using client portal — redirect to admin portal
+      Auth.clearToken();
+      toast('Admin accounts must use the staff portal.', 'error');
+      btn.textContent = 'Login';
+      btn.disabled = false;
+      btn.onclick = handleLogin;
+      return;
+    }
+
+    // Client: show OTP step
+    const otpSec = document.getElementById('otpSection');
+    otpSec.style.display = 'block';
+    btn.textContent = 'Verify OTP';
+    btn.disabled = false;
+    btn.onclick = verifyLoginOTP;
+    startOTPTimer('otpTimer');
+    toast('OTP sent to your email!','success');
+
+  } catch(err) {
+    toast(err.message || 'Login failed. Check your email and password.', 'error');
+    btn.textContent = 'Login';
+    btn.disabled = false;
+    btn.onclick = handleLogin;
+  }
+}
+
+function startOTPTimer(timerId) {
+  let time = 60;
+  const timerEl = document.getElementById(timerId);
+  if(STATE.otpTimerInterval) clearInterval(STATE.otpTimerInterval);
+  STATE.otpTimerInterval = setInterval(() => {
+    time--;
+    if(timerEl) timerEl.textContent = time;
+    if(time <= 0) {
+      clearInterval(STATE.otpTimerInterval);
+      if(timerEl) timerEl.textContent = 'EXPIRED';
+    }
+  }, 1000);
+}
+
+// OTP verification for CLIENT LOGIN
+async function verifyLoginOTP() {
+  const otp = ['otp1','otp2','otp3','otp4','otp5'].map(id=>document.getElementById(id)?.value||'').join('');
+  if(otp.length < 5) { toast('Enter the complete 5-digit OTP','error'); return; }
+  const email = document.getElementById('loginEmail').value.trim();
+  const btn   = document.getElementById('loginBtn');
+  btn.textContent = 'Verifying...';
+  btn.disabled = true;
+  try {
+    const data = await GsmAuth.loginVerify(email, otp);
+    STATE.isLoggedIn = true;
+    STATE.isAdmin    = false;
+    STATE.user       = data.user;
+    STATE.balance    = data.user.balance;
+    updateUIForLogin();
+    closeModal('authModal');
+    if(STATE.otpTimerInterval) clearInterval(STATE.otpTimerInterval);
+    toast('Welcome back, ' + data.user.name + '!', 'success');
+    showPage('dashboard');
+  } catch(err) {
+    toast(err.message || 'OTP verification failed.', 'error');
+    btn.textContent = 'Verify OTP';
+    btn.disabled = false;
+  }
+}
+
+// OTP verification for CLIENT REGISTER
+async function verifyRegisterOTP() {
+  const otp = ['regOtp1','regOtp2','regOtp3','regOtp4','regOtp5'].map(id=>document.getElementById(id)?.value||'').join('');
+  if(otp.length < 5) { toast('Enter the complete 5-digit OTP','error'); return; }
+  const btn = document.getElementById('registerBtn');
+  btn.textContent = 'Creating account...';
+  btn.disabled = true;
+  try {
+    await completeRegister(otp);
+  } catch(err) {
+    toast(err.message || 'Verification failed.', 'error');
+    btn.textContent = 'Verify & Create Account';
+    btn.disabled = false;
+  }
+}
+
+function otpNext(el, nextId) {
+  if(el.value && nextId) document.getElementById(nextId)?.focus();
+}
+
+function completeLogin() {
+  // Kept for backward compatibility — real auth now handled by GsmAuth
+  showPage(STATE.isAdmin ? 'admin' : 'dashboard');
+}
+
+// Step 1 of register: validate fields and request OTP from backend
+async function handleRegister() {
+  const name  = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pw    = document.getElementById('regPassword').value;
+  const phone   = document.getElementById('regPhone')?.value || '';
+  const country = document.getElementById('regCountry')?.value || 'Burundi';
+  if(!name || !email || !pw) { toast('Please fill all required fields','error'); return; }
+
+  const btn = document.getElementById('registerBtn');
+  btn.textContent = 'Sending OTP...';
+  btn.disabled = true;
+  try {
+    await GsmAuth.registerSendOtp(name, email, pw, phone, country);
+    document.getElementById('registerFormFields').style.display = 'none';
+    document.getElementById('regOtpSection').style.display = 'block';
+    btn.textContent = 'Verify & Create Account';
+    btn.disabled = false;
+    btn.onclick = verifyRegisterOTP;
+    startOTPTimer('regOtpTimer');
+    toast('OTP sent to ' + email + ' — verify to complete registration','success');
+  } catch(err) {
+    toast(err.message || 'Could not send OTP.', 'error');
+    btn.textContent = 'Create Account';
+    btn.disabled = false;
+    btn.onclick = handleRegister;
+  }
+}
+
+// Step 2 of register: OTP verified → create account
+async function completeRegister(otp) {
+  const name    = document.getElementById('regName').value.trim();
+  const email   = document.getElementById('regEmail').value.trim();
+  const pw      = document.getElementById('regPassword').value;
+  const phone   = document.getElementById('regPhone')?.value || '';
+  const country = document.getElementById('regCountry')?.value || 'Burundi';
+
+  const data = await GsmAuth.registerVerify(name, email, pw, phone, country, otp);
+  STATE.isLoggedIn = true;
+  STATE.isAdmin    = false;
+  STATE.user       = data.user;
+  STATE.balance    = data.user.balance;
+  updateUIForLogin();
+  closeModal('authModal');
+  if(STATE.otpTimerInterval) clearInterval(STATE.otpTimerInterval);
+  toast('Account created! Welcome to GSMEDUCATE!', 'success');
+  showPage('dashboard');
+}
+
+function updateUIForLogin() {
+  document.getElementById('authButtons').style.display = 'none';
+  document.getElementById('userButtons').style.display = 'flex';
+  if(STATE.isAdmin) document.getElementById('adminBtn').style.display = 'inline-flex';
+  // Update balances
+  const bal = `$${STATE.balance.toFixed(2)}`;
+  ['sidebarBalance','currentBalance','totalSpent','actBalance','remoteBalance','seBalance','addFundsBalance'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.textContent = bal;
+  });
+  // Update dashboard profile
+  if(STATE.user) {
+    const el = document.getElementById('dashClientName');
+    if(el) el.textContent = STATE.user.name;
+    const em = document.getElementById('dashClientEmail');
+    if(em) em.textContent = STATE.user.email;
+    const av = document.getElementById('avatarInitial');
+    if(av) av.textContent = STATE.user.name.charAt(0).toUpperCase();
+    const pn = document.getElementById('profileName');
+    if(pn) pn.value = STATE.user.name;
+    const pe = document.getElementById('profileEmail');
+    if(pe) pe.value = STATE.user.email;
+  }
+  // Show admin controls
+  if(STATE.isAdmin) {
+    document.querySelectorAll('[id$="AdminBtn"]').forEach(b=>b.style.display='inline-flex');
+    renderShop();
+    renderSolutions();
+    renderCredits();
+    renderForum();
+  }
+}
+
+function logout() {
+  STATE.isLoggedIn = false;
+  STATE.isAdmin = false;
+  STATE.user = null;
+  STATE.balance = 0;
+  document.getElementById('authButtons').style.display = 'flex';
+  document.getElementById('userButtons').style.display = 'none';
+  document.getElementById('adminBtn').style.display = 'none';
+  document.querySelectorAll('[id$="AdminBtn"]').forEach(b=>b.style.display='none');
+  showPage('home');
+  toast('You have been logged out','info');
+  renderShop();
+  renderSolutions();
+  renderCredits();
+}
+
+// =================== MODALS ===================
+function openModal(id) {
+  document.getElementById(id)?.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id)?.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if(e.target === this) closeModal(this.id);
+  });
+});
+
+function openAuthTab(tab) {
+  openModal('authModal');
+  document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(tab+'Form')?.classList.add('active');
+  document.getElementById(tab+'Tab')?.classList.add('active');
+  // Reset OTP state on tab switch
+  if(tab === 'login') {
+    const otpSec = document.getElementById('otpSection');
+    if(otpSec) otpSec.style.display = 'none';
+    const btn = document.getElementById('loginBtn');
+    if(btn) { btn.textContent = 'Login'; btn.onclick = handleLogin; }
+    if(STATE.otpTimerInterval) clearInterval(STATE.otpTimerInterval);
+  }
+  if(tab === 'register') {
+    const fields = document.getElementById('registerFormFields');
+    const regOtp = document.getElementById('regOtpSection');
+    if(fields) fields.style.display = 'block';
+    if(regOtp) regOtp.style.display = 'none';
+    const btn = document.getElementById('registerBtn');
+    if(btn) { btn.textContent = 'Create Account'; btn.onclick = handleRegister; }
+    if(STATE.otpTimerInterval) clearInterval(STATE.otpTimerInterval);
+  }
+}
+
+// =================== PAYMENT FLOW ===================
+function selectPayMethod(method, el) {
+  STATE.selectedPayMethod = method;
+  document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function payNextStep(step) {
+  for(let i=1;i<=4;i++) {
+    const s = document.getElementById('payStep'+i);
+    if(s) s.style.display = i===step ? 'block' : 'none';
+    const c = document.getElementById('pstep'+i);
+    if(c) {
+      c.classList.remove('active','done');
+      if(i < step) c.classList.add('done');
+      else if(i === step) c.classList.add('active');
+    }
+  }
+  STATE.payStep = step;
+  if(step === 2) {
+    document.getElementById('binanceStep2').style.display = STATE.selectedPayMethod==='binance' ? 'block' : 'none';
+    document.getElementById('lumicashStep2').style.display = STATE.selectedPayMethod==='lumicash' ? 'block' : 'none';
+  }
+  if(step === 3) {
+    document.getElementById('acceptNotice').checked = false;
+    document.getElementById('payNoticeBtn').disabled = true;
+  }
+}
+
+function copyAddress() {
+  const addr = document.getElementById('walletAddress').textContent;
+  navigator.clipboard.writeText(addr).then(() => toast('Address copied!','success'));
+}
+
+function simulatePaymentSuccess() {
+  closeModal('paymentModal');
+  toast('✅ Payment received! Service processing...','success');
+  STATE.balance = Math.max(0, STATE.balance - 5);
+  setTimeout(() => {
+    toast('🎉 Service completed! Check your email for details.','success');
+    if(STATE.isLoggedIn) updateUIForLogin();
+  }, 2000);
+  // Show security notification
+  setTimeout(() => {
+    document.getElementById('securityNotif').classList.add('show');
+    setTimeout(()=>document.getElementById('securityNotif').classList.remove('show'), 8000);
+  }, 500);
+}
+
+// =================== INVOICE ===================
+function goToInvoice(service, price) {
+  price = price || 5.00;
+  const now = new Date();
+  const due = new Date(now.getTime() + 30*60000);
+  document.getElementById('invoiceId').textContent = '#GSM-' + Math.floor(10000+Math.random()*90000);
+  document.getElementById('invoiceService').textContent = service;
+  document.getElementById('invoiceDate').textContent = now.toLocaleString();
+  document.getElementById('invoiceDue').textContent = due.toLocaleString();
+  document.getElementById('invoiceSubtotal').textContent = '$' + price.toFixed(2);
+  document.getElementById('invoiceTotal').textContent = '$' + price.toFixed(2);
+  showPage('invoice');
+  // Reset payment modal steps
+  payNextStep(1);
+}
+
+// =================== TOGGLES ===================
+function toggleFreq(toggleId, btnId) {
+  const toggle = document.getElementById(toggleId);
+  const btn = document.getElementById(btnId);
+  toggle.classList.toggle('on');
+  if(toggle.classList.contains('on')) {
+    if(btn) { btn.style.display='block'; }
+    const bar = document.getElementById('placeOrderBar');
+    if(bar) { bar.classList.add('show'); }
+  } else {
+    if(btn) { btn.style.display='none'; }
+    const bar = document.getElementById('placeOrderBar');
+    if(bar) { bar.classList.remove('show'); }
+  }
+}
+
+// =================== DASHBOARD TABS ===================
+function switchDashTab(tab) {
+  ['overview','order','history','profile'].forEach(t => {
+    const el = document.getElementById('tab-'+t);
+    if(el) el.style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.sidebar-nav-item').forEach(item => item.classList.remove('active'));
+  const map = {overview:0,order:1,history:2,profile:3};
+  const items = document.querySelectorAll('.sidebar-nav-item');
+  if(items[map[tab]]) items[map[tab]].classList.add('active');
+}
+
+// =================== ADMIN TABS ===================
+function switchAdminTab(tab) {
+  const tabs = ['products','solutions','credits','remote','orders','users','forum','tutorials','payments','settings'];
+  tabs.forEach(t => {
+    const el = document.getElementById('admin-tab-'+t);
+    if(el) el.style.display = t===tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.admin-tab').forEach((btn,i) => {
+    btn.classList.toggle('active', tabs[i]===tab);
+  });
+}
+
+// =================== FORUM ===================
+function submitTopic() {
+  closeModal('newTopicModal');
+  toast('Topic submitted! Admin will review and approve it shortly.','success');
+}
+
+function approveTopic(id) {
+  const topic = FORUM_TOPICS.find(t=>t.id===id);
+  if(topic) topic.pending = false;
+  renderForum();
+  toast('Topic approved and published!','success');
+}
+
+function rejectTopic(id) {
+  const idx = FORUM_TOPICS.findIndex(t=>t.id===id);
+  if(idx>-1) FORUM_TOPICS.splice(idx,1);
+  renderForum();
+  toast('Topic rejected.','info');
+}
+
+// =================== ADMIN PRODUCT ACTIONS ===================
+function openAddProductModal() {
+  openModal('addProductModal');
+}
+function openAddSolutionModal() {
+  switchAdminTab('solutions');
+  if(document.getElementById('page-admin').classList.contains('active')) return;
+  showPage('admin');
+}
+function openAddCreditModal() {
+  showPage('admin');
+  setTimeout(()=>switchAdminTab('credits'),100);
+}
+function editProduct(id) {
+  toast('Edit product #' + id + ' — form ready','info');
+}
+function deleteProduct(id) {
+  if(confirm('Delete this product?')) {
+    const idx = PRODUCTS.findIndex(p=>p.id===id);
+    if(idx>-1) PRODUCTS.splice(idx,1);
+    renderShop();
+    renderAdminProductsTable();
+    toast('Product deleted','success');
+  }
+}
+function addProductDemo() {
+  const newP = {
+    id: PRODUCTS.length+1,
+    name:'New Product',cat:'Boxes & Dongles',
+    price:'0.00',tag:'NEW',img:'',desc:'New product description'
+  };
+  PRODUCTS.push(newP);
+  renderShop();
+  renderAdminProductsTable();
+  closeModal('addProductModal');
+  toast('Product added successfully!','success');
+}
+
+// =================== SUPER EDITING STEPS ===================
+function seNext(step) {
+  document.getElementById('seSection'+step).style.display='none';
+  document.getElementById('seSection'+(step+1)).style.display='block';
+  document.getElementById('seStep'+(step)).classList.remove('active');
+  document.getElementById('seStep'+(step)).classList.add('done');
+  document.getElementById('seStep'+(step+1)).classList.add('active');
+}
+function seBack(step) {
+  document.getElementById('seSection'+step).style.display='none';
+  document.getElementById('seSection'+(step-1)).style.display='block';
+  document.getElementById('seStep'+(step)).classList.remove('active','done');
+  document.getElementById('seStep'+(step-1)).classList.remove('done');
+  document.getElementById('seStep'+(step-1)).classList.add('active');
+}
+
+// =================== REMOTE ORDER ===================
+function openRemoteOrder(service) {
+  if(!STATE.isLoggedIn) { openModal('authModal'); return; }
+  document.getElementById('remoteFormTitle').textContent = service.toUpperCase() + ' ORDER';
+  document.getElementById('remoteOrderForm').style.display='block';
+  document.getElementById('remoteOrderForm').scrollIntoView({behavior:'smooth'});
+}
+
+// =================== LANGUAGE ===================
+function setLang(lang) {
+  STATE.lang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.lang-btn[onclick="setLang('${lang}')"]`)?.classList.add('active');
+  // Basic i18n for key elements
+  const labels = {
+    en:{login:'Login',register:'Register',explore:'Explore Services'},
+    fr:{login:'Connexion',register:"S'inscrire",explore:'Explorer les Services'},
+    sw:{login:'Ingia',register:'Jisajili',explore:'Chunguza Huduma'}
+  };
+  toast(`Language set to ${lang.toUpperCase()}`, 'info');
+}
+
+// =================== TOAST ===================
+function toast(msg, type='info') {
+  const c = document.getElementById('toastContainer');
+  if(!c) return;
+  const icons = {success:'✅',error:'❌',info:'ℹ️'};
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  c.appendChild(el);
+  setTimeout(()=>{el.style.animation='toastIn 0.3s ease reverse both';setTimeout(()=>el.remove(),300);},3500);
+}
+
+// =================== MOBILE NAV ===================
+function toggleMobile() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// =================== SCROLL ANIMATIONS ===================
+function initScrollAnimations() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.animate-on-scroll').forEach(el=>obs.observe(el));
+}
+
+// =================== NAV ACTIVE ON SCROLL ===================
+window.addEventListener('scroll', () => {
+  const header = document.getElementById('header');
+  if(header) header.style.boxShadow = window.scrollY > 20 ? '0 4px 20px rgba(0,0,0,0.3)' : '';
+});
+
+// ==================================================================
+//  GSMEDUCATE — API LAYER (connected to Node.js backend)
+//  All calls go through GsmAPI. Console.log replaced with real fetch.
+// ==================================================================
+
+const API_BASE = '/api'; // Change to 'https://yourdomain.com/api' if backend is separate
+
+// ── AUTH TOKEN STORAGE ────────────────────────────────────────
+const Auth = {
+  getToken: () => localStorage.getItem('gsm_token'),
+  setToken: (t) => localStorage.setItem('gsm_token', t),
+  clearToken: () => localStorage.removeItem('gsm_token'),
+};
+
+// ── BASE FETCH HELPER ─────────────────────────────────────────
+async function apiFetch(path, options = {}) {
+  const token = Auth.getToken();
+  const res = await fetch(API_BASE + path, {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token ? { 'Authorization': 'Bearer ' + token } : {}),
+      ...(options.headers || {}),
+    },
+    body: options.body ? (typeof options.body === 'string' ? options.body : JSON.stringify(options.body)) : undefined,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+// ── AUTH ──────────────────────────────────────────────────────
+const GsmAuth = {
+  // Client register step 1: send OTP
+  async registerSendOtp(name, email, password, phone, country) {
+    return apiFetch('/auth/register/send-otp', {
+      method: 'POST',
+      body: { name, email, password, phone, country },
+    });
+  },
+  // Client register step 2: verify OTP and create account
+  async registerVerify(name, email, password, phone, country, otp) {
+    const data = await apiFetch('/auth/register/verify', {
+      method: 'POST',
+      body: { name, email, password, phone, country, otp },
+    });
+    Auth.setToken(data.token);
+    return data;
+  },
+  // Client login step 1: send OTP (admin gets token directly)
+  async loginSendOtp(email, password) {
+    const data = await apiFetch('/auth/login/send-otp', { method: 'POST', body: { email, password } });
+    if (data.token) Auth.setToken(data.token); // admin: token returned immediately
+    return data;
+  },
+  // Client login step 2: verify OTP
+  async loginVerify(email, otp) {
+    const data = await apiFetch('/auth/login/verify', { method: 'POST', body: { email, otp } });
+    Auth.setToken(data.token);
+    return data;
+  },
+  logout() { Auth.clearToken(); },
+};
+
+// ── ORDERS & PAYMENTS ─────────────────────────────────────────
+const GsmAPI = {
+  // Create order (returns orderId + payment instructions)
+  async createOrder(serviceType, serviceRefId, details, unitPrice, paymentMethod, quantity = 1) {
+    return apiFetch('/orders/create', {
+      method: 'POST',
+      body: { serviceType, serviceRefId, details, unitPrice, paymentMethod, quantity },
+    });
+  },
+
+  // Poll for Binance payment confirmation (call every 10s)
+  async pollPayment(orderId) {
+    return apiFetch(`/orders/poll/${orderId}`);
+  },
+
+  // Upload Lumicash screenshot
+  async uploadLumicashScreenshot(orderId, screenshotFile) {
+    const token = Auth.getToken();
+    const formData = new FormData();
+    formData.append('orderId', orderId);
+    formData.append('screenshot', screenshotFile);
+    const res = await fetch(API_BASE + '/orders/lumicash-upload', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + token },
+      body: formData,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Upload failed');
+    return data;
+  },
+
+  // Admin confirms or rejects Lumicash payment
+  async adminConfirmLumicash(orderId, action) {
+    return apiFetch('/orders/admin-confirm-lumicash', {
+      method: 'POST',
+      body: { orderId, action },
+    });
+  },
+
+  // Get client order history
+  async getOrderHistory() {
+    return apiFetch('/orders/history');
+  },
+
+  // Admin: all orders
+  async adminGetAllOrders() {
+    return apiFetch('/orders/admin-all');
+  },
+};
+
+// ── PRODUCTS / SERVICES ───────────────────────────────────────
+const GsmData = {
+  async getProducts()  { return apiFetch('/products'); },
+  async getSolutions() { return apiFetch('/solutions'); },
+  async getCredits()   { return apiFetch('/credits');   },
+  async getRentals()   { return apiFetch('/rentals');   },
+  async getRemote()    { return apiFetch('/remote');    },
+  async getTutorials(level) { return apiFetch('/tutorials' + (level ? '?level=' + level : '')); },
+  async getForum()     { return apiFetch('/forum');     },
+  async getForumAdmin(){ return apiFetch('/forum/admin'); },
+
+  async addProduct(data)  { return apiFetch('/products', { method: 'POST', body: data }); },
+  async editProduct(id, data) { return apiFetch('/products/' + id, { method: 'PUT', body: data }); },
+  async deleteProduct(id) { return apiFetch('/products/' + id, { method: 'DELETE' }); },
+
+  async addTutorial(data) { return apiFetch('/tutorials', { method: 'POST', body: data }); },
+
+  async postForumTopic(data) { return apiFetch('/forum', { method: 'POST', body: data }); },
+  async moderateTopic(id, action) {
+    return apiFetch(`/forum/${id}/moderate`, { method: 'POST', body: { action } });
+  },
+};
+
+// ── ADMIN ─────────────────────────────────────────────────────
+const GsmAdmin = {
+  async getSettings() { return apiFetch('/admin/settings'); },
+  async saveSettings(data) {
+    return apiFetch('/admin/settings', { method: 'POST', body: data });
+  },
+  async getUsers()    { return apiFetch('/admin/users'); },
+  async setUserRole(userId, role) {
+    return apiFetch(`/admin/users/${userId}/role`, { method: 'POST', body: { role } });
+  },
+  async getPendingPayments() { return apiFetch('/admin/pending-payments'); },
+};
+
+// ── STARTUP: restore session + handle admin redirect ─────────
+(async function restoreSession() {
+  const token = Auth.getToken();
+  if (!token) return;
+  try {
+    const user = await apiFetch('/auth/me');
+    STATE.isLoggedIn = true;
+    STATE.isAdmin    = user.role === 'admin';
+    STATE.user       = user;
+    STATE.balance    = user.balance;
+    updateUIForLogin();
+    // If admin just redirected from staff-portal
+    const params = new URLSearchParams(window.location.search);
+    if (STATE.isAdmin && params.get('admin') === '1') {
+      showPage('admin');
+      // Clean URL
+      history.replaceState({}, '', '/');
+    }
+  } catch (e) {
+    Auth.clearToken(); // token expired
+  }
+})();
+
+/* ----------------------------------------------------------------
+   HOW TO ADD A NEW API PROVIDER (e.g., DoctorSIM):
+   1. Add a route in the backend: routes/products.js or a new file
+   2. Call it via: apiFetch('/your-new-route', { method:'POST', body: data })
+   3. It is automatically gated — add requireAuth middleware on the route.
+   ---------------------------------------------------------------- */
+</script>
+</body>
+</html>

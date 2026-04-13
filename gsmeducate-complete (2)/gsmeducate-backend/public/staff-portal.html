@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GSMEDUCATE — Staff Portal</title>
+<!-- No links to this page anywhere on the public site. Bookmark it privately. -->
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:'Segoe UI',Arial,sans-serif}
+body{
+  background:#050b14;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;
+  background-image:
+    linear-gradient(rgba(0,230,118,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,230,118,0.03) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+
+.card{
+  width:100%;max-width:420px;
+  background:#0a1628;
+  border:1px solid rgba(0,230,118,0.2);
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,0.6);
+  margin:24px;
+}
+
+.header{
+  background:linear-gradient(135deg,#050b14 0%,#0d2545 100%);
+  padding:32px 28px 24px;
+  text-align:center;
+  border-bottom:1px solid rgba(0,230,118,0.15);
+}
+.logo{
+  font-size:22px;font-weight:900;letter-spacing:4px;
+  color:#00e676;font-family:'Courier New',monospace;
+}
+.logo span{color:#ffd600}
+.subtitle{
+  margin-top:6px;font-size:11px;letter-spacing:3px;
+  color:#4a6b8a;text-transform:uppercase;
+}
+.badge-admin{
+  display:inline-block;margin-top:14px;
+  padding:4px 16px;border-radius:20px;
+  background:rgba(255,214,0,0.12);
+  border:1px solid rgba(255,214,0,0.3);
+  color:#ffd600;font-size:11px;font-weight:700;letter-spacing:2px;
+}
+
+.body{padding:32px 28px}
+
+.label{
+  display:block;font-size:11px;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  color:#7fa8c9;margin-bottom:8px;
+}
+.input{
+  width:100%;padding:12px 16px;
+  background:#071525;border:1px solid rgba(0,230,118,0.15);
+  border-radius:8px;color:#e8f4fd;font-size:15px;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+  margin-bottom:20px;
+}
+.input:focus{
+  border-color:rgba(0,230,118,0.5);
+  box-shadow:0 0 0 3px rgba(0,230,118,0.08);
+}
+.input::placeholder{color:#2d4a6a}
+
+.btn{
+  width:100%;padding:14px;border:none;cursor:pointer;
+  background:linear-gradient(135deg,#00c853,#00e676);
+  color:#050b14;font-size:14px;font-weight:900;
+  letter-spacing:2px;text-transform:uppercase;
+  border-radius:8px;transition:opacity .2s,transform .1s;
+  margin-top:4px;
+}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+.error{
+  background:rgba(229,57,53,0.1);
+  border:1px solid rgba(229,57,53,0.3);
+  border-radius:8px;padding:12px 16px;
+  color:#ef9a9a;font-size:13px;
+  margin-bottom:20px;display:none;
+}
+.success{
+  background:rgba(0,230,118,0.1);
+  border:1px solid rgba(0,230,118,0.3);
+  border-radius:8px;padding:12px 16px;
+  color:#00e676;font-size:13px;
+  margin-bottom:20px;display:none;
+}
+
+/* OTP section */
+.otp-wrap{display:none}
+.otp-title{
+  text-align:center;font-size:13px;color:#7fa8c9;margin-bottom:20px;line-height:1.6;
+}
+.otp-row{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.otp-box{
+  width:52px;height:56px;
+  background:#071525;border:1px solid rgba(0,230,118,0.2);
+  border-radius:8px;color:#00e676;
+  font-size:24px;font-weight:900;text-align:center;
+  outline:none;transition:border-color .2s;
+  font-family:'Courier New',monospace;
+}
+.otp-box:focus{border-color:#00e676;box-shadow:0 0 0 3px rgba(0,230,118,.1)}
+.timer{text-align:center;font-size:12px;color:#4a6b8a;margin-bottom:20px}
+.timer span{color:#ef5350;font-weight:700;font-family:'Courier New',monospace}
+
+.footer-note{
+  text-align:center;margin-top:24px;
+  font-size:11px;color:#1e3550;letter-spacing:.5px;
+}
+
+/* Loading spinner */
+.spinner{
+  display:inline-block;width:16px;height:16px;
+  border:2px solid rgba(5,11,20,.3);
+  border-top-color:#050b14;border-radius:50%;
+  animation:spin .7s linear infinite;vertical-align:middle;margin-right:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="logo">GSM<span>EDUCATE</span></div>
+    <div class="subtitle">All About Technology</div>
+    <div class="badge-admin">⚡ STAFF PORTAL</div>
+  </div>
+
+  <div class="body">
+    <div class="error"  id="errorBox"></div>
+    <div class="success" id="successBox"></div>
+
+    <!-- Step 1: Credentials -->
+    <div id="credWrap">
+      <label class="label">Admin Email</label>
+      <input class="input" type="email" id="adminEmail" placeholder="admin@gsmeducate.com" autocomplete="username">
+
+      <label class="label">Password</label>
+      <input class="input" type="password" id="adminPass" placeholder="••••••••" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter') doLogin()">
+
+      <button class="btn" id="loginBtn" onclick="doLogin()">Access Admin Panel</button>
+    </div>
+
+    <!-- Step 2: This section is reserved — admin has no OTP by design -->
+    <!-- If you ever want to add 2FA for admin, wire it here -->
+
+    <div class="footer-note">This page is private. Do not share the URL.</div>
+  </div>
+</div>
+
+<script>
+const API = '/api';
+
+function showError(msg) {
+  const el = document.getElementById('errorBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+  document.getElementById('successBox').style.display = 'none';
+}
+function showSuccess(msg) {
+  const el = document.getElementById('successBox');
+  el.textContent = msg;
+  el.style.display = 'block';
+  document.getElementById('errorBox').style.display = 'none';
+}
+function setLoading(loading) {
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = loading;
+  btn.innerHTML = loading
+    ? '<span class="spinner"></span>Authenticating...'
+    : 'Access Admin Panel';
+}
+
+async function doLogin() {
+  const email    = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPass').value;
+
+  if (!email || !password) { showError('Please fill in both fields.'); return; }
+
+  setLoading(true);
+  try {
+    const res  = await fetch(API + '/auth/login/send-otp', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, password }),
+    });
+    const data = await res.json();
+
+    if (!res.ok) { showError(data.error || 'Login failed.'); setLoading(false); return; }
+
+    if (!data.isAdmin) {
+      showError('This portal is for admin accounts only.');
+      setLoading(false);
+      return;
+    }
+
+    // Admin: token returned directly (no OTP)
+    localStorage.setItem('gsm_token', data.token);
+    localStorage.setItem('gsm_admin', JSON.stringify(data.user));
+
+    showSuccess('✅ Login successful — redirecting to admin panel...');
+    setTimeout(() => {
+      // Redirect to main site and open admin panel
+      window.location.href = '/?admin=1#admin';
+    }, 1200);
+
+  } catch (err) {
+    showError('Cannot connect to server. Make sure the backend is running.');
+    setLoading(false);
+  }
+}
+
+// Auto-redirect if already logged in as admin
+(async function() {
+  const token = localStorage.getItem('gsm_token');
+  if (!token) return;
+  try {
+    const res  = await fetch(API + '/auth/me', { headers: { Authorization: 'Bearer ' + token } });
+    const data = await res.json();
+    if (data.role === 'admin') {
+      showSuccess('Session active — redirecting...');
+      setTimeout(() => { window.location.href = '/?admin=1#admin'; }, 800);
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>
